@@ -1,5 +1,3 @@
-Welcome to the mypy wiki!
-
 Mypy is an optional static type checker for Python. This wiki contains information for both mypy users and mypy contributors.
 
 You can edit this wiki!
