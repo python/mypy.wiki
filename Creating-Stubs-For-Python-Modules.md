@@ -1,6 +1,6 @@
 ## Introduction
 
-The type checker only needs a ''stubs'' file to let programs access a Python module. There is no need to port the entire module to mypy. A stubs file is
+The type checker only needs a *stubs* file to let programs access a Python module. There is no need to port the entire module to mypy. A stubs file is
 also a good starting point for porting an entire Python module to mypy. They can also highlight potential areas of improvement in the mypy type system.
 
 A stubs file only contains a description of the public interface of the module without any implementations. Stubs can be dynamically typed, statically typed or a mixture of both.
@@ -38,10 +38,11 @@ Follow these steps to be able to use your newly created stubs file:
 
  * Create a directory named 'stubs' (it can be anywhere, but the name has to be exactly 'stubs').
  * Set the environment variable MYPYPATH to refer to the above directory. For example:
-   {{{
+
+   ```
 $ export MYPYPATH=/home/jukka/work/stubs
-}}}
- * Add the stub file to the stubs directory. Use the normal Python file name conventions for modules, e.g. 'csv.py' for module 'csv'; use subdirectory with {{{__init__.py}}} for packages.
+```
+ * Add the stub file to the stubs directory. Use the normal Python file name conventions for modules, e.g. 'csv.py' for module 'csv'; use subdirectory with `__init__.py` for packages.
  * That's it! Now you can access the module in mypy programs and test that it works correctly.
 
 ## Hints
@@ -85,7 +86,7 @@ class C:
 
 ## Naming
 
-If you introduce helpers not part of the actual module interface in your stubs, such as type variables or type aliases, prefix them with an underscore. This way if someone uses {{{from m import *}}} it doesn't pollute the namespace with the internal helpers. Generally avoid defining {{{__all__}}}, since it's mostly redundant as stubs mostly have public functionality. Imports made within the stub are currently visible via a * import, but this will likely change, so that stubs don't export imported names by default.
+If you introduce helpers not part of the actual module interface in your stubs, such as type variables or type aliases, prefix them with an underscore. This way if someone uses `from m import *` it doesn't pollute the namespace with the internal helpers. Generally avoid defining `__all__`, since it's mostly redundant as stubs mostly have public functionality. Imports made within the stub are currently visible via a * import, but this will likely change, so that stubs don't export imported names by default.
 
 ## Common issues
 
@@ -93,7 +94,7 @@ Sometimes it may not be obvious how to add static types to some parts of a Pytho
 
 ### Named tuples
 
-You can using {{{typing.NamedTuple}}} to define named tuples with statically typed items. Here is an example:
+You can using `typing.NamedTuple` to define named tuples with statically typed items. Here is an example:
 
 ```
 from typing import NamedTuple
@@ -122,11 +123,11 @@ TODO comment describing why. Somebody can later figure out the precise type. If 
 Sometimes a function return an instance, and only the structure of the instance is described in the Python documentation -- the class has no documented name in Python. 
 In this case, you can introduce a new class or interface
 with a short and descriptive name, and use this for the return value type. Explain prominently in comments that the class name is not derived from the Python implementation. The 
-mypy-to-Python translator has to be modified to remove references to these synthetic class names during translation to Python, since they are not valid in Python code (e.g. from m import My``Class``Name would be an error in Python code). You don't have to do this; just mention the issue in a commit message and somebody else can deal with it. 
+mypy-to-Python translator has to be modified to remove references to these synthetic class names during translation to Python, since they are not valid in Python code (e.g. `from m import MyClassName` would be an error in Python code). You don't have to do this; just mention the issue in a commit message and somebody else can deal with it. 
 (TODO document how this is done)
 
-Alternatively, the class may actually have a name, but perhaps that name is undocumented. You can use Python introspection to figure this out: just use print(type(ret_val)) and see if
-the result looks like something you could use (if the name is _xvf_internal_wrapper or similar you should not use it in the stubs; the name is likele to change between Python versions and
+Alternatively, the class may actually have a name, but perhaps that name is undocumented. You can use Python introspection to figure this out: just use `print(type(ret_val))` and see if
+the result looks like something you could use (if the name is `_xvf_internal_wrapper` or similar you should not use it in the stubs; the name is likely to change between Python versions and
 is not intended to be a part of the public interface).
 
 ### Function accepts arguments of various types (overloaded function)
@@ -137,14 +138,14 @@ TODO add examples
 
 ### Protocols such as Iterable and Sequence
 
-Often a functions expects an argument that implements a protocol such as Iterable.
+Often a functions expects an argument that implements a protocol such as `Iterable`.
 
-Mypy builtins (import these from typing) include interfaces that match common Python protocols. Here is a partial list (have a look at stubs/3.2/typing.py for more):
+Mypy builtins (import these from typing) include interfaces that match common Python protocols. Here is a partial list (have a look at `stubs/3.2/typing.py` for more):
 
- * Iterable[t] (this is a generic type -- you can replace t with any type, e.g. Iterable[int], Iterable[Any])
- * Iterator[t]
- * Sequence[t]
- * Sized (can be used with len)
+ * `Iterable[t]` (this is a generic type -- you can replace t with any type, e.g. `Iterable[int]`, `Iterable[Any]`)
+ * `Iterator[t]`
+ * `Sequence[t]`
+ * `Sized` (can be used with len)
 
 ### File objects
 
