@@ -1,4 +1,4 @@
-The lexical analyzer translates a string that represents a mypy source file into a list of [[http://en.wikipedia.org/wiki/Token_(parser)#Token|tokens]]. 
+The lexical analyzer translates a string that represents a mypy source file into a list of [tokens](http://en.wikipedia.org/wiki/Token_(parser)#Token). 
 
 You can use the mypy/lex.py module as a script to experiment with it (I assume that mypy is an alias to the mypy.py script):
 
