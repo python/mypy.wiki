@@ -14,6 +14,6 @@ You can edit this wiki!
 
 # Documentation
 
+* [Main documentation](http://mypy.readthedocs.org/en/latest/) (link to readthedocs)
+* [FAQ](http://mypy.readthedocs.org/en/latest/faq.html) (link to readthedocs)
 * [[Unsupported Python features]]: List of Python features that are not currently supported
-* Differences from Python: List of major differences between mypy and Python
-* FAQ: Frequently Asked Questions & Answers (link to main website)
