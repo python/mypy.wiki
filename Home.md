@@ -12,4 +12,4 @@ You can edit this wiki!
 
 * [Main documentation](http://mypy.readthedocs.org/en/latest/) (link to readthedocs)
 * [FAQ](http://mypy.readthedocs.org/en/latest/faq.html) (link to readthedocs)
-* [[Unsupported Python features]]: List of Python features that are not currently supported
+* [[Unsupported Python features]]
