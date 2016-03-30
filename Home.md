@@ -14,6 +14,6 @@ You can edit this wiki!
 
 # Documentation
 
-* Unsupported Python features: List of Python features that are not currently supported
+* [[Unsupported Python features]]: List of Python features that are not currently supported
 * Differences from Python: List of major differences between mypy and Python
 * FAQ: Frequently Asked Questions & Answers (link to main website)
