@@ -6,7 +6,7 @@ You can edit this wiki!
 
 # Mypy Development
 
-* Code conventions
+* [[Code Conventions]]
 * Developer guides: Documentation for contributors
 * Tasks: Help wanted (see also the issue tracker)
 * Feature ideas: Ideas for new language features (add your own ideas here!)
