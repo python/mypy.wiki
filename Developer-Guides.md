@@ -1,0 +1,22 @@
+If you are interested in becoming a contributor, it's useful to go through these guides first.
+
+First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/README.md) file in the repository.
+
+* [[Implementation Overview]]: An introduction to the structure of the implementation.
+
+* [[Getting Started Developing]]: Some basic hints for developers.
+
+* [[Code Conventions]]: Follow these code conventions when writing code.
+
+* [[Using git and GitHub for mypy development|Using Git And GitHub]]: Getting started with GitHub (for GitbHub novices).
+
+* [[Anatomy of a good pull request|Good Pull Request]]: How to get your code merged more quickly.
+
+* [[How to decide what to work on and issue tracker instructions|Development Tasks]]: Pick a task and start coding!
+
+* [[Creating Stubs For Python Modules]]: You can add support to a Python module by creating interface stubs. This page contains the documentation. Please consider contributing any standard library stubs you create to the project.
+
+Feel free to contact the developers (either file an issue on GitHub or email directly) if something is unclear or if you have ideas for changing how things work.
+
+[Python Community Code of Conduct](https://www.python.org/psf/codeofconduct/) does a great job of presenting more general,
+common sense guidelines that apply equally well to the mypy project.
