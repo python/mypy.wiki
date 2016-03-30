@@ -7,7 +7,7 @@ You can edit this wiki!
 # Mypy Development
 
 * [[Code Conventions]]
-* Developer guides: Documentation for contributors
+* [[Developer Guides]]: Documentation for contributors
 * Tasks: Help wanted (see also the issue tracker)
 * Feature ideas: Ideas for new language features (add your own ideas here!)
 * Development roadmap: Mypy development roadmap (link to main website)
