@@ -5,8 +5,8 @@ You can edit this wiki!
 # Mypy Development
 
 * [[Code Conventions]]
-* [[Developer Guides]]: Documentation for contributors
-* [Development roadmap](http://www.mypy-lang.org/roadmap.html): Mypy development roadmap (link to main website)
+* [[Developer Guides]] (documentation for contributors)
+* [Development roadmap](http://www.mypy-lang.org/roadmap.html) (link to main website)
 
 # Documentation
 
