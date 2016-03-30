@@ -3,6 +3,8 @@ The mypy semantic analyzer binds names to definitions and performs various simpl
 The semantic analyzer is implemented in two modules. mypy/semanal.py is the main module, while analysis of types is performed in mypy/typeanal.py.
 Both of them use the [visitor pattern](http://en.wikipedia.org/wiki/Visitor_pattern).
 
+**TODO: Discuss the different passes.**
+
 ## Name binding and scopes
 
 The semantic analyzer binds references to local variables and global (module-level) definitions. Attribute references (of form x.y) are generally only bound during type checking, 
