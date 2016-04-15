@@ -26,7 +26,7 @@ $ git push
 
 Here is a suggested git workflow for contributing code changes:
 
- 1. Set up Git on your computer ([[https://help.github.com/articles/set-up-git|instructions]]).
+ 1. Set up Git on your computer ([instructions](https://help.github.com/articles/set-up-git/)).
  2. Create a GitHub account (unless you already have one).
  3. Navigate to https://www.github.com/python/mypy and "fork" the repository. This gives you a clone of the repo hosted at GitHub under your GitHub account.
  3. Clone a local copy of your own fork of the repository. This creates a directory {{{mypy}}} under the current working directory. For example:
