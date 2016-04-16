@@ -1,27 +1,3 @@
-## Simple workflow
-
-If you are just starting mypy development or contribute only occasionally, or if the second workflow below feels too complicated, you can follow this simple workflow:
-
- 1. Set up Git on your computer [instruction](https://help.github.com/articles/set-up-git)
- 2. Create a GitHub account, if you don't have one.
- 3. Navigate to https://www.github.com/python/mypy and "fork" the repository. This gives you a clone of the repo hosted at GitHub under your GitHub account.
- 4. Clone a local copy of your own fork of the repository. This creates a directory `mypy` under the current working directory. For example:
-
-   ```
-$ git clone https://github.com/<your-account>/mypy.git
-```
- 3. Do any commits in the local clone of the repo (any git tutorial explains this).
- 4. Push changes to the clone of the repo hosted under your GitHub account:
-
-   ```
-$ git push
-```
- 5. Create [an issue](https://github.com/python/mypy/issues) for your commit (if it doesn't exist yet). 
- 6. Post the URL of your hosted git repo clone as a comment related to the issue. 
-   * Mentioning the commit ids (use `git log` or the GitHub repo browser to browse them) may help locate your changes.
-   * Even better, perform all your commits in a branch, and mention the URL of the branch. No commit ids needed. See the git resources below for the details.
- 7. The mypy developers will review and merge your changes to the main repo if your pull request looks good. This often takes several days or even longer during vacations, etc.
-
 ## Using GitHub pull requests
 
 Here is a suggested git workflow for contributing code changes:
@@ -29,7 +5,7 @@ Here is a suggested git workflow for contributing code changes:
  1. Set up Git on your computer ([instructions](https://help.github.com/articles/set-up-git/)).
  2. Create a GitHub account (unless you already have one).
  3. Navigate to https://www.github.com/python/mypy and "fork" the repository. This gives you a clone of the repo hosted at GitHub under your GitHub account.
- 3. Clone a local copy of your own fork of the repository. This creates a directory {{{mypy}}} under the current working directory. For example:
+ 3. Clone a local copy of your own fork of the repository. This creates a directory `mypy` under the current working directory. For example:
 
    ```
 $ git clone https://github.com/<your-account>/mypy.git
