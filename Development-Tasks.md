@@ -7,13 +7,13 @@ This page lists task ideas for contributors. If you would like to try working on
 
 You can also just start coding, but then there is a small risk that there will be duplicate work.
 
-Also have a look at the [[https://github.com/JukkaL/mypy/issues?state=open|issue tracker]]; it contains additional tasks.
+Also have a look at the [issue tracker](https://github.com/python/mypy/issues?q=is%3Aopen); it contains additional tasks.
 
 ## Small tasks
 
 **Fix bugs**
 
-* Fix some bugs reported in the [issue tracker](https://github.com/JukkaL/mypy/issues?labels=bug&page=1&state=open|issue tracker). Issues with the 'easy' label are particularly good starting points.
+* Fix some bugs reported in the [issue tracker](https://github.com/python/mypy/issues?q=label%3Abug+is%3Aopen). Issues with the 'easy' label are particularly good starting points.
 
 [Add stubs for Python modules](CreatingStubsForPythonModules)
 
