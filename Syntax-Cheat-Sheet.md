@@ -1,14 +1,11 @@
-Mypy syntax cheat sheet
-=======================
+# Syntax Cheat Sheet
 
-This document is a quick cheat sheet showing how the PEP-484 type
-language represents various common types in Python 2.
+This document is a quick cheat sheet showing how the PEP-484 type language represents various common types in Python 2.
 
 # document the cool print type feature of mypy here.
 
-.. code-block:: python
-
-   from typing import List, Dict, Set, Tuple, Union, Optional, Callable, Match
+```
+from typing import List, Dict, Set, Tuple, Union, Optional, Callable, Match
    from six import text_type
 
    # For builtin types, just use the name of the type
@@ -96,3 +93,4 @@ language represents various common types in Python 2.
    # TODO: Add typevar example
 
    # TODO: Add Tuple example
+```
