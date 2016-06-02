@@ -2,7 +2,7 @@
 
 This document is a quick cheat sheet showing how the PEP-484 type language represents various common types in Python 2.
 
-# document the cool print type feature of mypy here.
+Document the cool print type feature of mypy here.
 
 ```
 from typing import List, Dict, Set, Tuple, Union, Optional, Callable, Match
