@@ -15,7 +15,7 @@ Also have a look at the [issue tracker](https://github.com/python/mypy/issues?q=
 
 * Fix some bugs reported in the [issue tracker](https://github.com/python/mypy/issues?q=label%3Abug+is%3Aopen). Issues with the 'easy' label are particularly good starting points.
 
-**[Add stubs for Python modules](CreatingStubsForPythonModules)**
+**[Add stubs for Python modules](https://github.com/python/mypy/wiki/Creating-Stubs-For-Python-Modules)**
 
 * Mypy needs interface stubs for library modules to type check code that uses those modules. Developing stubs is a relatively easy way to get familiar with the type system. See the stubs/3.2 directory for examples.
 
