@@ -4,7 +4,7 @@ The type checker only needs a *stubs* file to let programs access a Python modul
 also a good starting point for porting an entire Python module to mypy. They can also highlight potential areas of improvement in the mypy type system.
 
 A stubs file only contains a description of the public interface of the module without any implementations. Stubs can be dynamically typed, statically typed or a mixture of both.
-Based on preliminary results, it seems that over 95% of the names defined Python standard library can be given static types. The rest will be dynamically typed (use type 'Any') or
+Based on preliminary results, it seems that over 95% of the names defined in the Python standard library can be given static types. The rest will be dynamically typed (use type 'Any') or
 have 'Any' components, but that is fine, since mypy supports seamless mixing of dynamic and static types in programs.
 
 The mypy Python standard library stubs are mostly based on Python 3.2. There are also some Python 3.3/3.4 features and a limited number of stubs for Python 2.7.
