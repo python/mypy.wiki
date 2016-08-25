@@ -8,7 +8,6 @@ in the future):
  * `__setattr__`
  * `__all__` with imports if the value can be evaluated during compilation (e.g. `['x', 'y', ...]`)
  * Double underscore name mangling in classes (you can use double underscores but the names are not treated as special)
- * `async` and `await`
 
 The features in the list below are more difficult to support. Many of these could be supported, at least in a restricted form, but some will likely remain unsupported.
 
