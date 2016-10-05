@@ -27,7 +27,7 @@ Common passes:
    * Transform a string that represents mypy source code into a list of tokens
  2. [[Python Parser]] (mypy/parse.py)
    * Transform a list of tokens into an abstract syntax tree (AST)
-   * Parse tree is defined in the files mypy/nodes.py, mypy/types.py (also noderepr.py and typerepr.py)
+   * Parse tree is defined in the files mypy/nodes.py, mypy/types.py
  3. [[Semantic Analyzer]] (mypy/semanal.py, mypy/typeanal.py)
    * Bind names to definitions
    * Perform various consistency checks
