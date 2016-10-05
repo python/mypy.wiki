@@ -15,7 +15,7 @@ Notes about test cases:
 More things (this should be expanded):
   * You can run just a subset of tests by giving a wildcard argument, e.g. `runtests.py unit-test -a "*Overload*"` to run all unit tests with `Overload` as a substring.
   * The builtins used by default in unit tests live in `test-data/unit/lib-stub`. Individual tests cases can override the stubs by using `[builtins fixtures/foo.py]`; this targets
-  files in `mypy/test/data/fixtures`. You are free add additional stubs to this directory, but generally don't update files in `lib-stub` without first discussing the addition with
+  files in `test-data/unit/fixtures`. You are free add additional stubs to this directory, but generally don't update files in `lib-stub` without first discussing the addition with
   other mypy developers, as additions could slow down the test suite.
 
 
