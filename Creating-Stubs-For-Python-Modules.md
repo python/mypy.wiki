@@ -7,7 +7,10 @@ A stubs file only contains a description of the public interface of the module w
 Based on preliminary results, it seems that over 95% of the names defined in the Python standard library can be given static types. The rest will be dynamically typed (use type 'Any') or
 have 'Any' components, but that is fine, since mypy supports seamless mixing of dynamic and static types in programs.
 
-The mypy Python standard library stubs are mostly based on Python 3.2. There are also some Python 3.3/3.4 features and a limited number of stubs for Python 2.7.
+Mypy uses stubs from https://github.com/python/typeshed -- all stub changes should be contributed there. Mypy
+developers will periodically pull latest changes from typeshed to be included with mypy. There are stubs for
+both Python 2.7 and 3.x, though not every stub supports both 2 and 3. Some stubs can be shared between Python
+2.7 and 3.x.
 
 ## Examples
 
