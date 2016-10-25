@@ -29,4 +29,4 @@ Examples:
 
  * int is compatible with Any
  * List[int] is compatible with List[Any]
- * List[int] is compatible with Sequence[Any] (subtyping + any types)
+ * List[int] is compatible with Sequence[Any] \(subtyping + any types)
