@@ -11,8 +11,12 @@ you are likely to encounter when annotating code.
 ### Signature of "method" incompatible with supertype "BaseClass"
 
 Mypy checks that method overrides have signatures compatible with base classes, as incompatible signatures
-can result in runtime errors. However, sometimes legacy code uses incompatible overrides, or sometimes
+can result in runtime errors. However, sometimes legacy code uses incompatible overrides, or 
 mypy doesn't understand that the override is actually safe.
 
-**Workaround:** Update signature to be compatible, or add `# type: ignore` after the method header (on the same line mentioned in the 
-error message).
+**Workarounds:** 
+
+* Update signature to be compatible.
+* Add `# type: ignore` after the method header (on the same line mentioned in the 
+error message). 
+* Use `Any` types in the signature to silence errors, if they are only about particular arguments, for example. Mypy doesn't complain about `Any` types in signatures.
