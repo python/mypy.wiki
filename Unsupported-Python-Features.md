@@ -13,7 +13,7 @@ The features in the list below are more difficult to support. Many of these coul
 
  * Metaclasses
    * We could have plugin mechanism that would allow mypy to understand specific metaclasses
- * Runtime mutation of classes and modules (be more specific)
+ * Runtime mutation of classes and modules (runtime definition of new methods/functions, etc.)
  * `__all__` with complex initializer / mutated value
  * Class decorators that modify a class
    * Similar to metaclasses
@@ -24,8 +24,7 @@ The features in the list below are more difficult to support. Many of these coul
    ```
 
  * `eval` and `exec` (these can be used but they are opaque to the type checker)
- * Run-time addition/mutation of base classes (e.g. the abc module)
+ * Run-time addition/mutation of base classes (e.g. registering ABCs)
  * Conditional definition of classes (e.g. within if statement)
-   * This could probably be supported for dynamic classes.
  * Certain idioms involving conditional imports
-   * These could be supported by delaying binding to runtime (i.e. accessing conditionally imported modules via `Any` types).
+ 
