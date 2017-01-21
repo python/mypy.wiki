@@ -1,4 +1,4 @@
-**NOTE: We are migrating to a different parser and lexer derived fromthe CPython "ast" module.**
+**NOTE: We are migrating to a different parser and lexer derived from the CPython "ast" module.**
 
 The lexical analyzer translates a string that represents a mypy source file into a list of [tokens](http://en.wikipedia.org/wiki/Token_(parser)#Token). 
 
