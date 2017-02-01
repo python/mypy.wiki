@@ -2,6 +2,8 @@ If you are interested in becoming a contributor, it's useful to go through these
 
 First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/README.md) file in the repository.
 
+* [[Learning Resources]]: What to read if you want to understand mypy internals.
+
 * [[Implementation Overview]]: An introduction to the structure of the implementation.
 
 * [[Getting Started Developing]]: Some basic hints for developers.
