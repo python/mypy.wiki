@@ -12,6 +12,7 @@ in the future):
 The features in the list below are more difficult to support. Many of these could be supported, at least in a restricted form, but some will likely remain unsupported.
 
  * Metaclasses
+   * Mypy understands simple metaclasses, i.e. it performs attribute and method lookup
    * We could have plugin mechanism that would allow mypy to understand specific metaclasses
  * Runtime mutation of classes and modules (runtime definition of new methods/functions, etc.)
  * `__all__` with complex initializer / mutated value
