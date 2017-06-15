@@ -42,7 +42,7 @@ Follow these steps to be able to use your newly created stubs file:
  * Create a directory named 'stubs' (it can be anywhere, but the name has to be exactly 'stubs').
  * Set the environment variable MYPYPATH to refer to the above directory. For example:
 
-   ```
+```
 $ export MYPYPATH=/home/jukka/work/stubs
 ```
  * Add the stub file to the stubs directory. Use the normal Python file name conventions for modules, e.g. 'csv.py' for module 'csv'; use subdirectory with `__init__.py` for packages.
@@ -102,7 +102,7 @@ You can using `typing.NamedTuple` to define named tuples with statically typed i
 ```
 from typing import NamedTuple
 
-ClassName = NamedTuple('ClassName', [('item', int), ('another', str')])
+ClassName = NamedTuple('ClassName', [('item', int), ('another', str)])
 ```
 
 ### Type of function return value depends on external state
