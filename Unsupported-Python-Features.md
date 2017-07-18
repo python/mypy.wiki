@@ -5,7 +5,6 @@ in the future):
 
  * Properties with setters (currently partial support)
  * Descriptors
- * `__setattr__`
  * `__all__` with imports if the value can be evaluated during compilation (e.g. `['x', 'y', ...]`)
  * Double underscore name mangling in classes (you can use double underscores but the names are not treated as special)
 
