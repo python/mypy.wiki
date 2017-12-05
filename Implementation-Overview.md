@@ -2,6 +2,10 @@ This is a general introduction to the mypy implementation. The linked subpages h
 
 ## Tests
 
+**NOTE: We're moving away from runtests.py and towards pytest. But the migration isn't finished yet.**
+**Up to date docs for tests are in the repo at test-data/unit/README.md.**
+**The docs below are out of date and unmaintained.**
+
 The file `runtests.py` runs all the tests. Test suites for individual components are in the files `mypy/test/test*.py`. You can run many of these individually by doing `runtests.py testfoobar`. Type checker test cases (`testcheck.py`) have been migrated to pytest and you can run them using `py.test mypy`. (We are planning to migrate all test cases to pytest eventually -- any help is appreciated here.)
 
 Many test suites store test case descriptions in text files (`test-data/unit/*.test`). The module `mypy.test.data` parses these descriptions. The package `mypy.myunit`
