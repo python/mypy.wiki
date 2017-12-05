@@ -27,15 +27,13 @@ More things (this should be expanded):
 
 Common passes:
 
- 1. [[Lexical Analyzer]] (mypy/lex.py)
-   * Transform a string that represents mypy source code into a list of tokens
- 2. [[Python Parser]] (mypy/parse.py)
-   * Transform a list of tokens into an abstract syntax tree (AST)
+ 1. [[Python Parser]] (mypy/parse.py)
+   * Use the CPython "ast" module to build an abstract syntax tree (AST)
    * Parse tree is defined in the files mypy/nodes.py, mypy/types.py
- 3. [[Semantic Analyzer]] (mypy/semanal.py, mypy/typeanal.py)
+ 2. [[Semantic Analyzer]] (mypy/semanal.py, mypy/typeanal.py)
    * Bind names to definitions
    * Perform various consistency checks
- 4. [[Type Checker]] (mypy/checker.py, mypy/checkexpr.py, mypy/checkmember.py)
+ 3. [[Type Checker]] (mypy/checker.py, mypy/checkexpr.py, mypy/checkmember.py)
    * Type check the program
    * Perform type inference
 
