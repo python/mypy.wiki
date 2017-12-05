@@ -1,5 +1,3 @@
-**NOTE: We are migrating to a different parser and lexer derived fromthe CPython "ast" module.**
-
 The mypy parser uses the CPython "ast" module to convert source code into an [abstract syntax tree](http://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). 
 (The term *parse tree* is sometimes used informally as a synonym.)
 
