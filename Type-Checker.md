@@ -41,7 +41,7 @@ class A:
     def foo(self): pass
 class B:
     def bar(self): pass
-class AB(AB):
+class AB(A, B):
     pass
 ```
 This hierarchy can be depicted as follows (where `X -> Y` mean "X is a subtype of Y", often written `X <: Y`):
