@@ -1,11 +1,7 @@
 Some Python features are not currently supported by mypy.
 
-It should be relatively easy to add support for these features (and all of these will likely be supported 
-in the future):
+It should be relatively easy to add support for these features:
 
- * Properties with setters (currently partial support)
- * Descriptors
- * `__all__` with imports if the value can be evaluated during compilation (e.g. `['x', 'y', ...]`)
  * Double underscore name mangling in classes (you can use double underscores but the names are not treated as special)
 
 The features in the list below are more difficult to support. Many of these could be supported, at least in a restricted form, but some will likely remain unsupported.
