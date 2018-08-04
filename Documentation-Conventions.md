@@ -21,7 +21,7 @@ This section documents our style guide for formatting the output of running `myp
 2.  The first sentence of a group description should be written in the imperative mood.
     Tip: try substituting the group title and description into the following sentence:
 
-    > The {group_title} flags will {group_description}
+    > {group_title}: these flags will {group_description}
 
     Feel free to add subsequent sentences that add additional details.
 
