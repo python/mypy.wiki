@@ -8,19 +8,15 @@ The features in the list below are more difficult to support. Many of these coul
 
  * Metaclasses
    * Mypy understands simple metaclasses, i.e. it performs attribute and method lookup
-   * We could have plugin mechanism that would allow mypy to understand specific metaclasses
- * Runtime mutation of classes and modules (runtime definition of new methods/functions, etc.)
- * `__all__` with complex initializer / mutated value
+   * Mypy plugin mechanism allows mypy to understand specific metaclasses
  * Class decorators that modify a class
    * Similar to metaclasses
- * Run-time evaluated base class, for example:
-
-   ```
-   class A(foo()): pass
-   ```
-
- * `eval` and `exec` (these can be used but they are opaque to the type checker)
+ * Run-time evaluated base classes like `class A(foo()): pass`
+   * Similar to metaclasses
  * Run-time addition/mutation of base classes (e.g. registering ABCs)
+ * Runtime mutation of classes and modules (runtime definition of new methods/functions, etc.)
  * Conditional definition of classes (e.g. within if statement)
  * Certain idioms involving conditional imports
+ * `__all__` with complex initializer / mutated value
+ * `eval` and `exec` (these can be used but they are opaque to the type checker)
  
