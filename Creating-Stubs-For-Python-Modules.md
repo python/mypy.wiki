@@ -1,3 +1,5 @@
+**Note: this page may be outdated. If you want to create/use stubs for 3rd party packages, you may want to look at [PEP  561 packages](https://mypy.readthedocs.io/en/latest/installed_packages.html).**
+
 ## Introduction
 
 The type checker only needs a *stubs* file to let programs access a Python module. There is no need to port the entire module to mypy. A stubs file is
