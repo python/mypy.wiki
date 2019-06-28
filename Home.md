@@ -6,7 +6,7 @@ You can edit this wiki!
 
 * [[Code Conventions]]
 * [[Developer Guides]] (documentation for contributors)
-* [Development roadmap](http://www.mypy-lang.org/roadmap.html) (link to main website)
+* [Development roadmap](ROADMAP.md)
 
 # Documentation
 
