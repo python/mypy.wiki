@@ -1,6 +1,6 @@
 Just a couple of hints:
 
- * You can parse a file and dump the parse tree by running mypy/parse.py as a script. This can make it easier to get familiar with the internals.
+ * You can parse a file and dump the parse tree by running the `misc/dump-ast.py` script. This can make it easier to get familiar with the internals.
 
  * A debugger can be a very useful way of getting familiar with a codebase. Specifically, if you try running mypy and get an unexpected error message, try searching for the corresponding string within `messages.py`. The `messages.py` file contains the bulk of the error-formatting and logging code.
 
