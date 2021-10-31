@@ -6,7 +6,6 @@ You can edit this wiki!
 
 * [[Code Conventions]]
 * [[Developer Guides]] (documentation for contributors)
-* [Development roadmap](https://github.com/python/mypy/blob/master/ROADMAP.md)
 
 # Documentation
 
