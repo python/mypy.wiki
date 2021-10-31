@@ -1,1 +1,0 @@
-Refer to https://mypy.readthedocs.io/en/stable/common_issues.html
