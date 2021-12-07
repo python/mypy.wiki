@@ -8,7 +8,7 @@ The flow of execution is then passed off to the [[Build Manager]] (mypy/build.py
 
 The build manager will then perform several passes over each module to typecheck them (see the `process_graph` function for more details).
 
-Common passes::
+Common passes:
 
 1.  [[Python Parser]] (mypy/parse.py, mypy/fastparse.py, mypy/fastparse2.py)
     * Uses the [typed_ast](https://github.com/python/typed_ast) to build an abstract syntax tree (AST). The typed_ast library is nearly identical to CPython's "ast" module except that it has better support for parsing things like type comments.
