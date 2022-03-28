@@ -18,6 +18,8 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
 
 * [[Creating Stubs For Python Modules]]: You can add support to a Python module by creating interface stubs. This page contains the documentation. Please consider contributing any standard library stubs you create to the project.
 
+* [[Profiling Mypy]]: Profiling mypy requires special tooling, since mypy is compiled to extension modules.
+
 Feel free to contact the developers (either file an issue on GitHub or email directly) if something is unclear or if you have ideas for changing how things work.
 
 [Python Community Code of Conduct](https://www.python.org/psf/codeofconduct/) does a great job of presenting more general,
