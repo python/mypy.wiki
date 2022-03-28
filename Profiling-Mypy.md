@@ -14,4 +14,6 @@ Now open https://www.speedscope.app/, click Browse and import the profile.dat fi
 
 If the mypy run is relatively quick (less than a few seconds), consider using `-r 500` with py-spy to increase the sampling rate.
 
+**Note:** To get repeatable results, disable incremental mode by using `mypy --no-incremental`, or delete the `.mypy_cache` directory before each run.
+
 If you are reporting a mypy performance issue or regression, feel free to add a link to the collected profile.dat (after you've verified with speedscope that it contains useful information) so that mypy developers can also analyze the profile.
