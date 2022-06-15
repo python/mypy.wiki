@@ -18,6 +18,9 @@ def f(x=1) -> None: ...         # OK, fall back to PEP 8 if there is no annotati
 
 It's usually better to avoid these Python features (at least in performance-sensitive code):
 
+* `getattr`, `setattr`
+  * Mypy can't type check these calls properly
+  * These get compiled into slow dynamic attribute gets/sets by mypyc
 * `functools` 
   * Type checking is sometimes limited, resulting in `Any` types
   * Mypyc, our compiler, often generates better code if these are replaced with more "primitive" / lower level Python code
