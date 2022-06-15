@@ -32,7 +32,3 @@ It's usually better to avoid these Python features (at least in performance-sens
   * Mypyc, our compiler, generates less efficient code for metaclasses
   * Type checking may be limited
   * Metaclasses can make code harder to understand
-
-# Stub conventions
-
-Stubs mostly follow Python conventions (see above). We use some modified conventions, mostly to make stubs more compact. See the [typeshed coding style](https://github.com/python/typeshed/blob/master/CONTRIBUTING.md#stub-file-coding-style) for details.
