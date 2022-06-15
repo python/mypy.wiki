@@ -34,3 +34,6 @@ It's usually better to avoid these Python features (at least in performance-sens
   * Mypyc, our compiler, generates less efficient code for metaclasses
   * Type checking may be limited
   * Metaclasses can make code harder to understand
+* `Any` types
+  * These compromise type checking precision
+  * Operations on `Any` types get compiled to slow generic operations by mypyc
