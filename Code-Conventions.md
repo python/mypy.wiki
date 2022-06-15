@@ -4,6 +4,8 @@ Follow PEP 8.
 
 We use the flake8 linter to enforce style rules. This greatly simplifies code reviews.
 
+All functions must have type annotations (except for test data).
+
 Exceptions:
 
 * We use 99 characters as the maximum line length.
