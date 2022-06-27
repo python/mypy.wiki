@@ -16,7 +16,7 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
 
 * [[How to decide what to work on and issue tracker instructions|Development Tasks]]: Pick a task and start coding!
 
-* [[Creating Stubs For Python Modules]]: You can add support to a Python module by creating interface stubs. This page contains the documentation. Please consider contributing any standard library stubs you create to the project.
+* [[Creating Stubs For Python Modules]]: You can add support to a Python module by creating interface stubs. This page contains the documentation. 
 
 * [[Profiling Mypy]]: Profiling mypy requires special tooling, since mypy is compiled to extension modules.
 
