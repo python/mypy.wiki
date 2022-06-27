@@ -1,9 +1,9 @@
 
 The mypy type checker checks if a program has type errors and infers the types of variables and expressions. It is implemented as an AST visitor.
 
-The `checker.TypeChecker` class (in [mypy/checker.py](/python/mypy/blob/master/mypy/checker.py)) takes as an input a semantically analyzed file AST (instance of `nodes.MypyFile`). It binds attribute references in the AST and generates a map from AST expressions to types (the `type_map` attribute). 
+The `checker.TypeChecker` class (in [mypy/checker.py](/python/mypy/blob/master/mypy/checker.py)) takes as an input a semantically analyzed file AST (instance of `nodes.MypyFile`). It generates a dict from AST expression nodes to types (the `type_map` attribute). It also binds attribute references in the AST to the target attribute/method. This can only be done in type checking, since we need the inferred static type of receiver objects to find the target attribute.
 
-## Type inference
+## Basic inference of types
 
 Each subexpression AST node is assigned an inferred type. For example, for expression 
 
@@ -11,25 +11,34 @@ Each subexpression AST node is assigned an inferred type. For example, for expre
   foo(bar, x.y) 
 ```
 
-the type checker will infer types for 4 subexpressions: foo, bar, x, x.y and foo(bar, x.y).
+the type checker will infer types for 4 subexpressions: `foo`, `bar`, `x`, `x.y` and `foo(bar, x.y)`. It type check arguments types against the type of `foo` (which is likely a `CallableType`), and the type of entire expression is derived from the return type of the type of `foo`.
 
-Attribute expressions with 'any' receiver types are special, and cannot be bound during type checking. Instead, the type of expression x.y is just 'any' if the type of x is 'any'.
+Attribute expressions with `Any` receiver types are special, and cannot be bound during type checking. Instead, the type of expression `x.y` is just `Any` if the type of `x` is `Any`.
+
+## Type inference of generic types
 
 TODO: describe type inference of generic types
 
 ## Type checking with Any types
 
-Type compatibility in mypy is different from languages such as Java. The `Any` type is compatible with every other type, and vice versa. This is in addition to normal nominal subtyping, which is similar to Java (but int, float and other built-in types are not special; Python has no equivalent to the primitive types in Java).
+Type compatibility in mypy is different from languages such as Java. The `Any` type is compatible with every other type, and vice versa. This is in addition to normal nominal subtyping, which is similar to Java. 
 
 Examples:
 
- * int is compatible with Any
- * List[int] is compatible with List[Any]
- * List[int] is compatible with Sequence[Any] \(subtyping + any types)
+ * `int` is compatible with `Any`
+ * `list[int]` is compatible with `list[Any]`
+ * `list[int]` is compatible with `Sequence[Any]` (subtyping + `Any` types)
 
 TODO describe type operations
 
+## More about type compatibility
+
+`int`, `float` and other built-in types are (mostly) not special. Python has no equivalent to the primitive types in Java. However, as a special case, `int` is treated as compatible with `float` even though there is no subclass relationship (this is for convenience only).
+
+Mypy also support structural subtyping through protocols.
+
 ## Join and Meet
+
 Inside the type checker, two important operation are performed on the types: join and meet.
 
 Intuitively, given two types X and Y, one can think of `join(X, Y)` as a type that we don't know whether it is X or Y, and `meet(X, Y)` is a type that we know to be compatible with _both_ X and Y. However, join and meet only approximate this notion.
@@ -72,7 +81,7 @@ The join operation is applied, for example. In list literals:
 ```Python
 x = [A(), B()]
 ```
-An element in the list `x` is either A or B. If there is no other common base class, it must be `object`.
+An element in the list `x` is either A or B. If there is no other common base class, it must be `object` (we could infer `Union[A, B]`, but for largely historical reasons mypy doesn't do this).
 
 The meet operation is usually related to flow of control:
 ```Python
