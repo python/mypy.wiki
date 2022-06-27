@@ -12,7 +12,7 @@ Properties of an easy-to-merge pull request:
 
  2. PR has tests (if relevant). If there are no tests, we'll probably ask you to write them. In some cases (most notably platform compatibility), we may do manual testing instead.
 
- 3. PR has a clean travis build and merges cleanly.
+ 3. PR has clean CI builds and merges cleanly.
 
  4. PR has a message or comments that explain what the PR does in some
  detail, and why this is useful. For small changes this is less
@@ -34,7 +34,7 @@ get a PR rejected, and we want to avoid wasted work):
 
  1. The PR doesn't merge cleanly to master. Usually the creator of the 
  PR has the most context to deal with merge conflicts. We don't get
- a Travis CI test build if there are merge errors.
+ a GitHub Actions CI test build if there are merge errors.
 
  2. There are failing tests. If you think that the failures are unrelated
  to your change, create a separate issue for the failure with steps to
@@ -44,7 +44,7 @@ get a PR rejected, and we want to avoid wasted work):
  3. Multiple, unrelated changes in a single PR.
 
  4. Very large PRs (several hundred lines or more of new code). These
- usually require manual testing and deep analysis of tradeoffs, and
+ often require manual testing and deep analysis of tradeoffs, and
  may also involve profiling and writing new tests. Even just reading
  through the code can take much time. Splitting a large PR into multiple
  PRs (if feasible while making each PR self-sufficient alone) can
