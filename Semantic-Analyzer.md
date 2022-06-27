@@ -36,4 +36,4 @@ To resolve forward references, the semantic analyzer may perform multiple passes
 
 ## The next pass
 
-After semantic analyzer we perform the [[Type Checker] pass.
+After semantic analyzer we perform the [[Type Checker]] pass.
