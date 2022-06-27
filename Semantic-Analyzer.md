@@ -19,11 +19,17 @@ Each name by default can only have a single binding within a single scope. Multi
 
 ## Symbol tables
 
-The `SemanticAnalyzer` class maintains a per-module symbol table (the `globals` attribute). After semantic analysis it is stored as the `names`
+The `SemanticAnalyzer` class maintains a per-module symbol table (a `mypy.nodes.SymbolTable` instance in the `globals` attribute). After semantic analysis it is stored as the `names`
 attribute of the relevant `mypy.nodes.MypyFile` class.
 
 Symbol tables for local scopes (i.e. functions) are stored in the `locals` attribute of `SemanticAnalyzer`.
 
+Similarly, we keep track of the symbol tables of classes.
+
 ## Modules
 
 The parser can process a single file without knowledge of any other modules. The semantic analyzer also needs to have access to the symbol tables of imported modules.
+
+## Forward references
+
+To resolve forward references, the semantic analyzer may perform multiple passes over the AST nodes. Initial passes use PlaceholderNode instances if the target is not yet known. These will be replaced in later passes with the real target definitions.
