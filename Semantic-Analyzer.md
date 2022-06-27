@@ -1,9 +1,10 @@
-The mypy semantic analyzer binds names to definitions and performs various simple consistency checks. It takes an abstract syntax tree as input and modified it.
+The mypy semantic analyzer binds names to definitions, builds symbol tables, and performs various simple consistency checks. It takes an abstract syntax tree as input and modifies it.
 
-The semantic analyzer is implemented in two modules. mypy/semanal.py is the main module, while analysis of types is performed in mypy/typeanal.py.
-Both of them use the [visitor pattern](http://en.wikipedia.org/wiki/Visitor_pattern).
+The semantic analyzer is implemented in several modules (`mypy/semanal*.py`). [mypy/semanal.py](https://github.com/python/mypy/blob/master/mypy/semanal.py) does the bulk of work, while analysis of types is performed in [mypy/typeanal.py](https://github.com/python/mypy/blob/master/mypy/typeanal.py). 
 
-**TODO: Discuss the different passes.**
+The semantic analyzer uses the [visitor pattern](http://en.wikipedia.org/wiki/Visitor_pattern).
+
+The semantic analysis has several passes. Some checks depend on previous passes having populated certain information. [mypy/semanal_main.py](https://github.com/python/mypy/blob/master/mypy/semanal_main.py) puts it all together and invokes the different passes. 
 
 ## Name binding and scopes
 
