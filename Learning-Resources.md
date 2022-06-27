@@ -1,6 +1,6 @@
 You'll probably need to know a little about compilers and/or type systems to be effective working on 
 mypy internals. In particular, understanding ASTs, parsers and symbol tables would be useful, but code generation
-and various optimizations less so.
+and various optimizations less so, unless you are working on mypyc.
 
 ## Books
 
