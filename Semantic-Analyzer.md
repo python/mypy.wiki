@@ -33,3 +33,7 @@ The parser can process a single file without knowledge of any other modules. The
 ## Forward references
 
 To resolve forward references, the semantic analyzer may perform multiple passes over the AST nodes. Initial passes use PlaceholderNode instances if the target is not yet known. These will be replaced in later passes with the real target definitions.
+
+## The next pass
+
+After semantic analyzer we perform the [[Type Checker] pass.
