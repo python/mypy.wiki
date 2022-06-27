@@ -19,8 +19,8 @@ both Python 2.7 and 3.x, though not every stub supports both 2 and 3. Some stubs
 The file stubs/builtins.py is the stubs file for Python builtins. Here are a few examples from the stubs file (module global variables and a function):
 
 ```
-True = ... # type: bool
-False = ... # type: bool
+True: bool
+False: bool
 ...
 def chr(code: int) -> str: ...
 ```
@@ -47,7 +47,7 @@ Follow these steps to be able to use your newly created stubs file:
 ```
 $ export MYPYPATH=/home/jukka/work/stubs
 ```
- * Add the stub file to the stubs directory. Use the normal Python file name conventions for modules, e.g. 'csv.py' for module 'csv'; use subdirectory with `__init__.py` for packages.
+ * Add the stub file to the stubs directory. Use the normal Python file name conventions for modules, but use `.pyi` as the extension -- e.g. 'csv.pyi' for module 'csv'; use subdirectory with `__init__.pyi` for packages.
  * That's it! Now you can access the module in mypy programs and test that it works correctly.
 
 ## Hints
@@ -81,7 +81,7 @@ Here is a small example:
 ```
 from typing import Any
 
-x = ... # type: Any   # variable
+x: Any  # variable
 
 def f(x, y=None): ...     # function
 
@@ -91,7 +91,7 @@ class C:
 
 ## Naming
 
-If you introduce helpers not part of the actual module interface in your stubs, such as type variables or type aliases, prefix them with an underscore. This way if someone uses `from m import *` it doesn't pollute the namespace with the internal helpers. Generally avoid defining `__all__`, since it's mostly redundant as stubs mostly have public functionality. Imports made within the stub are currently visible via a * import, but this will likely change, so that stubs don't export imported names by default.
+If you introduce helpers not part of the actual module interface in your stubs, such as type variables or type aliases, prefix them with an underscore. This way if someone uses `from m import *` it doesn't pollute the namespace with the internal helpers. Generally you don't need to define `__all__`, since it's mostly redundant as stubs mostly have public functionality.
 
 ## Common issues
 
@@ -145,20 +145,9 @@ TODO add examples
 
 Often a functions expects an argument that implements a protocol such as `Iterable`.
 
-Mypy builtins (import these from typing) include interfaces that match common Python protocols. Here is a partial list (have a look at `stubs/3.2/typing.py` for more):
+Mypy builtins (import these from typing) include interfaces that match common Python protocols. Here is a partial list:
 
  * `Iterable[t]` (this is a generic type -- you can replace t with any type, e.g. `Iterable[int]`, `Iterable[Any]`)
  * `Iterator[t]`
  * `Sequence[t]`
  * `Sized` (can be used with len)
-
-### File objects
-
-TODO
-
-### Important modules that don't have stubs
-
-It would be useful to have stubs for additional third-party modules. Here are links to pages that suggest useful modules:
-
- * http://wiki.python.org/moin/UsefulModules
- * http://www.catswhocode.com/blog/python-50-modules-for-all-needs
