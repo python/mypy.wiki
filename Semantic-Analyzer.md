@@ -15,7 +15,7 @@ The top level (outside any function or class definitions) of each module is a si
 The body of each class is also a single scope (not including any methods or nested classes).
 Each function is also a single scope (again nested scopes are separate). This means that compound statements do not introduce new scopes. This is similar to Python.
 
-Each name can only have a single binding within a single scope. Multiple nested scopes can, however, have different definitions for a single name.
+Each name by default can only have a single binding within a single scope. Multiple nested scopes can, of course, have different definitions for a single name.
 
 ## Symbol tables
 
