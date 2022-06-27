@@ -1,7 +1,9 @@
 
 The mypy type checker checks if a program has type errors and infers the types of variables and expressions. It is implemented as an AST visitor.
 
-The `checker.TypeChecker` class (in [mypy/checker.py](/python/mypy/blob/master/mypy/checker.py)) takes as an input a semantically analyzed file AST (instance of `nodes.MypyFile`). It generates a dict from AST expression nodes to types (the `type_map` attribute). It also binds attribute references in the AST to the target attribute/method. This can only be done in type checking, since we need the inferred static type of receiver objects to find the target attribute.
+The `mypy.checker.TypeChecker` class (in [mypy/checker.py](/python/mypy/blob/master/mypy/checker.py)) takes as an input a semantically analyzed file AST (instance of `nodes.MypyFile`). It produces a dict from AST expression nodes to types (the `_type_maps` attribute). 
+
+Type checking expressions happens in `mypy.checkexpr.ExpressionChecker` (in [mypy/checkexpr.py](https://github.com/python/mypy/blob/master/mypy/checkexpr.py)). It also binds attribute references in the AST to the target attribute/method. This can only be done in type checking, since we need the inferred static type of receiver objects to find the target attribute.
 
 ## Basic inference of types
 
@@ -17,7 +19,25 @@ Attribute expressions with `Any` receiver types are special, and cannot be bound
 
 ## Type inference of generic types
 
-TODO: describe type inference of generic types
+When inferring generic types, mypy uses *bidirectional local type inference*. This means that expression type inference first tries to use the "type context" to infer any type variables. If this doesn't succeed, mypy falls back to using the types of subexpressions for type inference.
+
+The type context is the "expected" type for an expression. For example, in an assignment statement the type of the LHS is the type context for the RHS. In a function call, the declared formal argument type (from a type signature) is used as a type context for inferring the type of the actual argument in a call expression.
+
+This example relies on type context to infer the type of a list expression:
+
+```py
+x: list[object] = [1]
+```
+
+The type context for `[1]` is `list[object]` (from the declared type of the LHS), and this directs mypy to infer type `list[object]` as the type of `[1]` instead of `list[int]`. Note that since list is invariant, the latter type would generate a type error due to incompatible types in assignment.
+
+In this cases mypy uses the operand types (list item types) to infer the type of a list expression, since there is no type context (the type of `x` is being inferred here):
+
+```py
+x = [1]
+```
+
+Now the type of `[1]` is inferred as `list[int]`, and this type is propagated as the inferred type of `x`.
 
 ## Type checking with Any types
 
