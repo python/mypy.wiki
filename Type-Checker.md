@@ -46,7 +46,9 @@ Type compatibility in mypy is different from languages such as Java. The `Any` t
 Examples:
 
  * `int` is compatible with `Any`
+ * `Any` is compatible with `int`
  * `list[int]` is compatible with `list[Any]`
+ * `list[Any]` is compatible with `list[int]`
  * `list[int]` is compatible with `Sequence[Any]` (subtyping + `Any` types)
 
 TODO describe type operations
