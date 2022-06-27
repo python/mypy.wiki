@@ -8,15 +8,26 @@ The flow of execution is then passed off to the [[Build Manager]] (mypy/build.py
 
 The build manager will then perform several passes over each module to typecheck them (see the `process_graph` function for more details).
 
+The build manager ensure that before we process a module, all imported modules have been processed first. If there are cyclic import dependencies, each such [strongly connected component](https://en.wikipedia.org/wiki/Strongly_connected_component) (SCC) is processed together.
+
 Common passes:
 
-1.  [[Python Parser]] (mypy/parse.py, mypy/fastparse.py, mypy/fastparse2.py)
-    * Uses the [typed_ast](https://github.com/python/typed_ast) to build an abstract syntax tree (AST). The typed_ast library is nearly identical to CPython's "ast" module except that it has better support for parsing things like type comments.
-    * This AST is then converted into mypy-specific parse tree, which is defined in the files mypy/nodes.py and mypy/types.py
-2.  [[Semantic Analyzer]] (mypy/semanal.py, mypy/semanal_*.py, mypy/typeanal.py)
-    * Binds names to definitions
-    * Performs various consistency checks
-3.  [[Type Checker]] (mypy/checker.py, mypy/checkexpr.py, mypy/checkmember.py)
-    * Type checks the program
-    * Performs type inference
+1.  [[Python Parser]] (mypy/parse.py, [mypy/fastparse.py](https://github.com/python/mypy/blob/master/mypy/fastparse.py))
+    * Uses the stdlib ast module (or [typed_ast](https://github.com/python/typed_ast) on Python 3.7 and earlier) to build an abstract syntax tree (AST). 
+    * The typed_ast library is nearly identical to CPython's "ast" module except that it has support for parsing things like type comments that is not supported by the ast module of earlier Python versions.
+    * The mypy AST is then converted into mypy-specific AST (parse tree), which is defined in the files [mypy/nodes.py](https://github.com/python/mypy/blob/master/mypy/nodes.py) and [mypy/types.py](https://github.com/python/mypy/blob/master/mypy/types.py).
+    * To traverse mypy ASTs, we use the [visitor pattern](https://en.wikipedia.org/wiki/Visitor_pattern) ([mypy/visitor.py](https://github.com/python/mypy/blob/master/mypy/visitor.py), [mypy/traverser.py](https://github.com/python/mypy/blob/master/mypy/traverser.py), [mypy/type_visitor.py](https://github.com/python/mypy/blob/master/mypy/type_visitor.py)).
+2.  [[Semantic Analyzer]] ([mypy/semanal_main.py](https://github.com/python/mypy/blob/master/mypy/semanal_main.py), [mypy/semanal.py](https://github.com/python/mypy/blob/master/mypy/semanal.py), mypy/semanal_*.py, mypy/typeanal.py)
+    * Binds names to definitions.
+    * Performs various consistency checks.
+    * To handle forward references, we may run multiple passes of semantic analysis over parts of an AST. In initial passes forward references are stored using "placehold nodes" (incomplete references), and these will be filled in during later passes.
+3.  [[Type Checker]] ([mypy/checker.py](https://github.com/python/mypy/blob/master/mypy/checker.py), [mypy/checkexpr.py](https://github.com/python/mypy/blob/master/mypy/checkexpr.py), [mypy/checkmember.py](https://github.com/python/mypy/blob/master/mypy/checkmember.py))
+    * Type checks the program.
+    * Performs type inference.
+    * Again if there are forward references, we may need to type check parts of the AST multiple times.
 
+## Structure of mypyc
+
+The mypyc compiler is used to compile mypy to C extension modules, speeding it up significantly. If you are not working on mypyc, understanding mypyc internals is not important.
+
+Refer to [Introduction for Mypyc Contributors](https://github.com/python/mypy/blob/master/mypyc/doc/dev-intro.md) if you want to learn about working on mypyc.
