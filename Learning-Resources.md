@@ -13,3 +13,11 @@ More advanced books:
 
 * Types and Programming Languages (Pierce)
   * This is heavier on theory
+
+## Online Resources
+
+* [Parsing](https://en.wikipedia.org/wiki/Parsing) (Wikipedia)
+* [Abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (Wikipedia)
+* [Symbol table](https://en.wikipedia.org/wiki/Symbol_table) (Wikipedia)
+* [PEP 484 - Type Hints](https://peps.python.org/pep-0484/)
+* [PEP 483 - The Theory of Type Hints](https://peps.python.org/pep-0483/)
