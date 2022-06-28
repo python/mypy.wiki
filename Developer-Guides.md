@@ -5,6 +5,7 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
 * [[Learning Resources]]: What to read if you want to understand mypy internals.
 
 * [[Implementation Overview]]: An introduction to the structure of the implementation. Subsections:
+  * [[Build Manager]]
   * [[Python Parser]]
   * [[Semantic Analyzer]]
   * [[Type Checker]]
