@@ -9,6 +9,7 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
   * [[Python Parser]]
   * [[Semantic Analyzer]]
   * [[Type Checker]]
+  * [[Mypy Daemon]]
 
 * [[Getting Started Developing]]: Some basic hints for developers.
 
