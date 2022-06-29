@@ -6,6 +6,38 @@ The semantic analyzer uses the [visitor pattern](http://en.wikipedia.org/wiki/Vi
 
 The semantic analysis has several passes. Some checks depend on previous passes having populated certain information. [mypy/semanal_main.py](https://github.com/python/mypy/blob/master/mypy/semanal_main.py) puts it all together and invokes the different passes. 
 
+## A simple example
+
+The comments here indicate which name bindings are added during semantic analysis:
+
+```py
+# mod.py
+x: int = 1  # Bindings: int -> builtins.int, x -> mod.x
+
+def f(x):
+    return x + 1  # Bindings: x -> local x
+
+print(f(x))  # Bindings: print -> builtins.print, f -> mod.f, x -> mod.x
+```
+
+The symbol table (namespace) for module `mod` will look like this (simplified presentation): 
+```
+{
+  "x": Var(...), 
+  "f": FuncDef(...),
+}
+```
+
+In reality the symbol table values are instances of `mypy.nodes.SymbolTableNode` that wrap references to the `Var`, etc. nodes.
+
+```
+{
+  "x": SymbolTableNode(Var(...)), 
+  "f": SymbolTableNode(FuncDef(...)),
+}
+```
+
+
 ## Name binding and scopes
 
 The semantic analyzer binds references to local variables and global (module-level) definitions. Attribute references (of form x.y) are generally only bound during type checking, 
@@ -28,7 +60,9 @@ Similarly, we keep track of the symbol tables of classes.
 
 ## Modules
 
-The parser can process a single file without knowledge of any other modules. The semantic analyzer also needs to have access to the symbol tables of imported modules.
+The parser can process a single file without knowledge of any other modules. The semantic analyzer also needs to have access to the symbol tables of imported modules. 
+
+The semantic analyzer doesn't need the full ASTs of imported modules. In incremental mode we only need to deserialize the symbol tables of unmodified files from a previous mypy run. This speeds up processing significantly.
 
 ## Forward references
 
