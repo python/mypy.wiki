@@ -5,6 +5,32 @@ The `mypy.checker.TypeChecker` class (in [mypy/checker.py](/python/mypy/blob/mas
 
 Type checking expressions happens in `mypy.checkexpr.ExpressionChecker` (in [mypy/checkexpr.py](https://github.com/python/mypy/blob/master/mypy/checkexpr.py)). It also binds attribute references in the AST to the target attribute/method. This can only be done in type checking, since we need the inferred static type of receiver objects to find the target attribute.
 
+## A simple example
+
+Consider this simple program:
+```py
+x = 1
+x + "a"
+```
+
+Here's a line-by-line analysis of what happens during type checking.
+
+```
+x = 1
+```
+- Infer type `builtins.int` for `1` (trivial)
+- Infer type `builtins.int` for `x`
+
+```
+x + "a"
+```
+- Infer type `builtins.int` for `x` (from type inferred above)
+- Infer type `builtins.str` for `"a"` (trivial)
+- Look up type of `x.__add__` by finding the type of `__add__` in the symbol table of class `builtins.int` (callable type `int → int`)
+- Check the operand types against the type of `x.__add__`: **report error**
+
+(The reality is slightly more complicated -- the type of `x.__add__` is an *overloaded callable*, with multiple variant signatures.)
+
 ## Basic inference of types
 
 Each subexpression AST node is assigned an inferred type. For example, for expression 
@@ -116,3 +142,34 @@ def foo(x: Union[A, B, AB]):
 Inside mypy there's a type named `UninhabitedType` which is the meet of all other types combined (this type is sometimes called `Bottom`, `Bot` or `Nothing` in the literature). For this type, given some other type T, it holds that join(Bot, T) = T, and meet(Bot, T) = Bot.
 
 Meet and join are commutative operations: meet(A, B) = meet(B, A) and join(A, B) = join(B, A).
+
+## Constraint solver
+
+Mypy uses a fairly simple constraint solver to solve values for type variables in calls to generic functions.
+
+Consider this example generic function:
+```py
+T = TypeVar("T")
+
+def f(x: T, y: Sequence[T]) -> list[T]:
+    return [x, y[0]]
+```
+
+Now let's see what happens when we type check this call:
+```py
+f(1, [bool])
+```
+
+We first match the inferred argument types (`int` and `list[bool]`) to the types in the signature (`T` and `Sequence[T]`) and produce these constraints:
+* `T` :> `int`
+* `T` :> `bool`
+
+Here :> means "RHS is compatible with the LHS". We find the most specific (based on certain criteria) type that matches these constraints by calculating a type join (see above for more about joins):
+* `T` = join(`int`, `bool`) = `int` 
+
+Note that `bool` is a subclass of `int` in Python!
+
+Now we substitute `T` with `int` in the signature of `f` to infer the type of `f` in the call expression: 
+```
+Callable[[int, Sequence[int]], list[int]]
+```
