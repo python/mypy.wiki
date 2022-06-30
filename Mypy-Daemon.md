@@ -46,7 +46,9 @@ The mypy daemon has several things going on, summarized below.
 
 Mypy daemon keeps track of fine-grained dependencies between functions, attributes, classes, modules, etc. 
 
-The smallest unit of (re)processing is either a module top level or a top-level function/method. We only track dependencies at this level of granularity.
+The smallest unit of (re)processing (i.e. *target*) is either a module top level or a top-level function/method. Class bodies are considered to be included in the surrounding module top level or function, but methods are separate targets. We only track dependencies at this level of granularity, though targets can depend on arbitrary attributes (that is, *triggers* or sources are more fine-grained than targets).
+
+For example, if function `mod1.f` has a reference to class attribute `mod2.C.x`, we'll record that `mod1.f` depends on `mod2.C.x`. However, if the definition of class attribute `C.x` is initialized to the value `CONST`, we'll record that the top-level of `mod2` depends on `CONST`, instead of recording a dependency for the class variable `mod2.C.x`.
 
 ### Processing modified files
 
@@ -73,7 +75,7 @@ Eventually we'll reach a fixed point where there are no additional triggered dep
 ## Relevant code
 
 * `mypy/dmypy_server.py`: Implementation of the daemon process
-* `mypy/server/deps.py`: Generate fine-grained dependencies for AST nodes
+* `mypy/server/deps.py`: Generate fine-grained dependencies for AST nodes; also documents how triggers and dependencies work
 * `mypy/server/update.py`: Fine-grained incremental processing logic
 * `mypy/server/astdiff.py`: Compare two versions of a module symbol table and find changed definitions
 * `mypy/server/astmerge.py`: Merge new version of an AST to the previous version to preserve object identities of nodes
