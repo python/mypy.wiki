@@ -26,8 +26,16 @@ Common passes (click the links in bold for more details):
     * Performs type inference.
     * Again if there are forward references, we may need to type check parts of the AST multiple times.
 
-## Structure of mypyc
+## Mypy daemon
 
-The mypyc compiler is used to compile mypy to C extension modules, speeding it up significantly. If you are not working on mypyc, understanding mypyc internals is not important.
+The mypy daemon retains ASTs in a long-lived server process to speed up incremental mypy runs. Refer to [[Mypy Daemon]] for an overview of the implementation.
 
-Refer to [Introduction for Mypyc Contributors](https://github.com/python/mypy/blob/master/mypyc/doc/dev-intro.md) if you want to learn about working on mypyc.
+## Mypyc
+
+The mypyc compiler is used to compile mypy to C extension modules, speeding mypy up significantly. If you are not working on mypyc, understanding mypyc internals is not important.
+
+Refer to [mypyc on GitHub](https://github.com/mypyc/mypyc) and [mypyc documentation](https://mypyc.readthedocs.io/en/latest/index.html) if you want to learn about using mypyc.
+
+Refer to [Introduction for Mypyc Contributors](https://github.com/python/mypy/blob/master/mypyc/doc/dev-intro.md) if you want to learn about working on mypyc or mypyc internals.
+
+Mypyc issues are tracked separately from mypy issues here: https://github.com/mypyc/mypyc/issues
