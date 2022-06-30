@@ -1,4 +1,4 @@
-If you run mypy using the `mypy` tool, it performs incremental checking by default. This reuses type checking results from the previous run via files in the `.mypy_cache` directory.
+If you run mypy using the `mypy` tool, it performs incremental checking by default. This tries to reuse type checking results from the previous run via files in the `.mypy_cache` directory.
 
 This *coarse-grained* (module-level) incremental checking is often just fine, but it can result in a slow iteration speed in large code bases with hundreds of thousands of lines or more.
 
