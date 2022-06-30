@@ -88,6 +88,6 @@ Many daemon test cases perform multiple incremental steps to validate that propa
 The primary test files are here: `test-data/unit/fine-grained*.test`
 
 There are also more unit test style test cases for some operations:
-* Generating deps (`test-data/unit/deps.test`)
-* Performing AST diffs (`test-data/unit/diff.test`)
-* Merging ASTs (`test-data/unit/merge.test`)
+* Generating deps: `test-data/unit/deps.test`
+* Performing AST diffs: `test-data/unit/diff.test`
+* Merging ASTs: `test-data/unit/merge.test`
