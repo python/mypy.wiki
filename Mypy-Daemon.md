@@ -1,6 +1,6 @@
 If you run mypy using the `mypy` tool, it performs incremental checking by default. This tries to reuse type checking results from the previous run via files in the `.mypy_cache` directory.
 
-This *coarse-grained* (module-level) incremental checking is often just fine, but it can result in a slow iteration speed in large code bases with hundreds of thousands of lines or more.
+This *coarse-grained* (module-level) incremental checking is often just fine, but it can result in a slow iteration speed, especially in large code bases with hundreds of thousands of lines or more.
 
 The mypy daemon (`dmypy`) helps with this use case. It makes incremental runs very fast (often a few hundred ms) by having a long-lived process that stores program state in memory between runs.
 
