@@ -26,6 +26,12 @@ Common passes (click the links in bold for more details):
     * Performs type inference.
     * Again if there are forward references, we may need to type check parts of the AST multiple times.
 
+## Stdlib stubs
+
+Mypy ships with stubs for stdlib modules from typeshed. See [[Typeshed]] for more information.
+
+Most test cases don't use typeshed to speed up tests. Instead, they use much smaller test fixtures from `test-data/unit/lib-stub` (minimal stubs used by default) and `test-data/unit/fixtures` (individual test cases can opt in to more general stubs from here).
+
 ## Mypy daemon
 
 The mypy daemon retains ASTs in a long-lived server process to speed up incremental mypy runs. Refer to [[Mypy Daemon]] for an overview of the implementation.
