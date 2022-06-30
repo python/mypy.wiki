@@ -10,6 +10,7 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
   * [[Semantic Analyzer]]
   * [[Type Checker]]
   * [[Mypy Daemon]]
+  * [[Typeshed]]
 
 * [[Getting Started Developing]]: Some basic hints for developers.
 
