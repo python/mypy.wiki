@@ -16,6 +16,8 @@ First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/RE
 
 * [[Code Conventions]]: Follow these code conventions when writing code.
 
+* [Mypy Tests](https://github.com/python/mypy/blob/master/test-data/unit/README.md): How to write mypy tests using .test files.
+
 * [[Using git and GitHub for mypy development|Using Git And GitHub]]: Getting started with GitHub (for GitHub novices).
 
 * [[Anatomy of a good pull request|Good Pull Request]]: How to get your code merged more quickly.
