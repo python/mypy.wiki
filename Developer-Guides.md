@@ -2,6 +2,8 @@ If you are interested in becoming a contributor, it's useful to go through these
 
 First of all, read the [README.md](https://github.com/JukkaL/mypy/blob/master/README.md) file in the repository.
 
+## Mypy Development
+
 * [[Learning Resources]]: What to read if you want to understand mypy internals.
 
 * [[Implementation Overview]]: An introduction to the structure of the implementation. Subsections:
@@ -32,3 +34,10 @@ Feel free to contact the developers (either file an issue on GitHub or email dir
 
 [Python Community Code of Conduct](https://www.python.org/psf/codeofconduct/) does a great job of presenting more general,
 common sense guidelines that apply equally well to the mypy project.
+
+## Mypyc Development
+
+Mypyc is a compiler from type-annotated Python to C extensions. It's used to compile mypy and it can be also be used to
+compile user code.
+
+* [Mypyc issue tracker](https://github.com/mypyc/mypyc/issues): Mypyc issues are tracked separately from mypy issues
