@@ -1,4 +1,4 @@
-Generator functions must maintain state between invocations. A generator function is compiled into two classes. One is an *environment class* that maintains local variables of the function. The second one is the actual generator. The environment class is similar to mypyc uses to support nested functions.
+Generator functions must maintain state between invocations. A generator function is compiled into two classes. One is an *environment class* that maintains local variables of the function. The second one is the actual generator. The environment class is similar to what mypyc uses to support nested functions.
 
 For example, consider this simple generator:
 ```py
