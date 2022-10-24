@@ -31,6 +31,8 @@ Mypyc has these compilation passes:
 
 * Insert explicit reference count inc/dec opcodes (`mypyc.transform.refcount`).
 
+* Infer always defined attributes that don't require checking for a missing value on read (`mypyc.analysis.attrdefined`).
+
 * Translate the IR into C (`mypyc.codegen`).
 
 * Compile the generated C code using a C compiler (`mypyc.build`).
