@@ -47,5 +47,7 @@ mypy releases since April 2019, so it's considered stable for compiling mypy.
 * [[Mypyc Implementation Overview]]
   * [[Mypyc Intermediate Representation (IR)]]
   * [[Mypyc Object Representation]]
+  * [[Exception Handling Transform]]
+  * [[Reference Counting Transform]]
   * [[Mypyc C Code Generator]]
 * [[Mypyc Development Workflows]]
