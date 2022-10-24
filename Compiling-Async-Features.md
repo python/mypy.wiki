@@ -1,0 +1,1 @@
+An async function is compiled similar to a [[generator|Compiling Generators]].
