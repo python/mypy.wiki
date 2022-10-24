@@ -43,4 +43,6 @@ Details of the mypyc implementation are described in these pages:
 
 * [[Mypyc Intermediate Representation (IR)]]
 * [[Mypyc Object Representation]]
+* [[Exception Handling Transform]]
+* [[Reference Counting Transform]]
 * [[Mypyc C Code Generator]]
