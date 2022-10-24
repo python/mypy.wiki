@@ -5,16 +5,21 @@ a wrapper function:
   correct C types. It assumes that all argument have correct types.
 
 * The wrapper function conforms to the Python C API calling convention
-  and takes an arbitrary set of arguments. It processes the arguments,
+  and takes an arbitrary set of arguments as Python objects. It processes the arguments,
   checks their types, unboxes values with special representations and
   calls the native function. The return value from the native function
   is translated back to a Python object ("boxing").
 
 Calls to other compiled functions don't go through the Python module
 namespace but directly call the target native C function. This makes
-calls very fast compared to CPython.
+calls very fast compared to CPython. This is called *early binding*.
 
-The generated code does runtime checking so that it can assume that
+Currently early binding is only possible between modules that are compiled together.
+If you, for example, install a module compiled with mypyc using pip, and use
+it in your code, calls to the installed module will use slow Python-level
+calls. 
+
+The generated code does runtime type checking so that it can assume that
 values always have the declared types. Whenever accessing CPython
 values which might have unexpected types we need to insert a runtime
 type check operation. For example, when getting a list item we need to
