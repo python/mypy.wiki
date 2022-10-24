@@ -47,4 +47,5 @@ Details of the mypyc implementation are described in these pages:
 * [[Reference Counting Transform]]
 * [[Compiling Nested Functions]]
 * [[Compiling Generators]]
+* [[Compiling Async Features]]
 * [[Mypyc C Code Generator]]
