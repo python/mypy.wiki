@@ -100,3 +100,25 @@ $ rm program.*.so
 ```
 
 Another option is to invoke mypyc through tests (see Testing below).
+
+## Useful Background Information
+
+Beyond the mypy documentation, here are some things that are helpful to
+know for mypyc contributors:
+
+* Experience with C
+  ([The C Programming Language](https://en.wikipedia.org/wiki/The_C_Programming_Language)
+  is a classic book about C)
+* Basic familiarity with the Python C API (see
+  [Python C API documentation](https://docs.python.org/3/c-api/intro.html)). [Extending and Embedding the Python Interpreter](https://docs.python.org/3/extending/index.html) is a good tutorial for beginners.
+* Basics of compilers (see the
+  [mypy wiki](https://github.com/python/mypy/wiki/Learning-Resources)
+  for some ideas)
+
+## Some Important Limitations
+
+All of these limitations will likely be fixed in the future:
+
+* We don't detect stack overflows in compiled code.
+
+* We don't handle Ctrl-C in compiled code.
