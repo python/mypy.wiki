@@ -45,4 +45,6 @@ Details of the mypyc implementation are described in these pages:
 * [[Mypyc Object Representation]]
 * [[Exception Handling Transform]]
 * [[Reference Counting Transform]]
+* [[Compiling Nested Functions]]
+* [[Compiling Generators]]
 * [[Mypyc C Code Generator]]
