@@ -1,4 +1,4 @@
-Many ops can raise an exception, and by default these need to be propagated to the caller (if there aren't any enclosing try statements). Mypyc has a pass that inserts code needed to propagate exceptions, and to add traceback entries so that CPython can show stack tracebacks as expected.
+Many ops can raise an exception, and by default these need to be propagated to the caller (if there aren't any enclosing try statements). Mypyc has a pass that inserts code needed to propagate exceptions, and to add traceback entries so that CPython can show stack tracebacks as expected. The implementation is in `mypyc.transform.exceptions`.
 
 When generating IR in `mypyc.irbuild`, error checking is implicit -- it's described by the `error_kind` attributes of ops, but otherwise can be mostly ignored. This makes it easy and less error-prone to generate IR.
 
