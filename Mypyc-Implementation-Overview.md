@@ -9,7 +9,9 @@ Mypyc will only make compiled code faster. To see a significant
 speedup, you must make sure that most of the time is spent in compiled
 code -- and not in libraries, for example.
 
-Mypyc has these passes:
+## Overview of Passes
+
+Mypyc has these compilation passes:
 
 * Type check the code using mypy and infer types for variables and
   expressions.  This produces a mypy AST (defined in `mypy.nodes`) and
@@ -17,7 +19,7 @@ Mypyc has these passes:
   all expressions (as PEP 484 types).
 
 * Translate the mypy AST into a mypyc-specific intermediate representation (IR).
-  * The IR is defined in `mypyc.ir` (see below for an explanation of the IR).
+  * The IR is defined in `mypyc.ir` (see [[here|Mypyc Intermediate Representation (IR)]] for an explanation of the IR).
   * Various primitive operations used in the IR are defined in `mypyc.primitives`.
   * The translation to IR happens in `mypyc.irbuild`. The top-level logic is in
     `mypyc.irbuild.main`.
