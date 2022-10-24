@@ -45,4 +45,7 @@ mypy releases since April 2019, so it's considered stable for compiling mypy.
 * [Mypyc Documentation](https://mypyc.readthedocs.io/en/latest/): Mypyc user documentation (useful for mypy developers who want to understand how compiled Python is different from regular Python)
 * [[Introduction to Mypyc for Contributors]]
 * [[Mypyc Implementation Overview]]
+  * [[Mypyc Intermediate Representation (IR)]]
+  * [[Mypyc Object Representation]]
+  * [[Mypyc C Code Generator]]
 * [[Mypyc Development Workflows]]
