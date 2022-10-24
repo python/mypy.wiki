@@ -40,7 +40,8 @@ common sense guidelines that apply equally well to the mypy project.
 Mypyc is a compiler from type-annotated Python to C extensions. It's used to compile mypy and it can be also be used to
 compile user code.
 
-* [Mypyc issue tracker](https://github.com/mypyc/mypyc/issues): Mypyc issues are tracked separately from mypy issues
-* [Mypyc documentation](https://mypyc.readthedocs.io/en/latest/): Mypyc user documentation (useful for mypy developers who want to understand how compiled Python is different from regular Python)
+* [Mypyc Issue Tracker](https://github.com/mypyc/mypyc/issues): Mypyc issues are tracked separately from mypy issues
+* [Mypyc Documentation](https://mypyc.readthedocs.io/en/latest/): Mypyc user documentation (useful for mypy developers who want to understand how compiled Python is different from regular Python)
 * [[Introduction to Mypyc for Contributors]]
 * [[Mypyc Implementation Overview]]
+* [[Mypyc Development Workflows]]
