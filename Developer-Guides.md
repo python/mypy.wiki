@@ -43,3 +43,4 @@ compile user code.
 * [Mypyc issue tracker](https://github.com/mypyc/mypyc/issues): Mypyc issues are tracked separately from mypy issues
 * [Mypyc documentation](https://mypyc.readthedocs.io/en/latest/): Mypyc user documentation (useful for mypy developers who want to understand how compiled Python is different from regular Python)
 * [[Introduction to Mypyc for Contributors]]
+* [[Mypyc Implementation Overview]]
