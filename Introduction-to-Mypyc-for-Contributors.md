@@ -49,11 +49,11 @@ good error message.
 
 Here are some major things that aren't yet supported in compiled code:
 
-* Many dunder methods (only some work, such as `__init__` and `__eq__`)
+* Some dunder methods don't work, though most of them are supported
 * Monkey patching compiled functions or classes
 * General multiple inheritance (a limited form is supported)
-* Named tuple defined using the class-based syntax
-* Defining protocols
+* Async generators
+* The match statement
 
 We are generally happy to accept contributions that implement new Python
 features.
@@ -106,9 +106,9 @@ Another option is to invoke mypyc through tests (see Testing below).
 Beyond the mypy documentation, here are some things that are helpful to
 know for mypyc contributors:
 
-* Experience with C
-  ([The C Programming Language](https://en.wikipedia.org/wiki/The_C_Programming_Language)
-  is a classic book about C)
+* Experience with C.
+  [The C Programming Language](https://en.wikipedia.org/wiki/The_C_Programming_Language)
+  is a classic book about C. Note that C is a fairly small language and not too difficult to learn.
 * Basic familiarity with the Python C API (see
   [Python C API documentation](https://docs.python.org/3/c-api/intro.html)). [Extending and Embedding the Python Interpreter](https://docs.python.org/3/extending/index.html) is a good tutorial for beginners.
 * Basics of compilers (see the
