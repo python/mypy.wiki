@@ -49,5 +49,7 @@ mypy releases since April 2019, so it's considered stable for compiling mypy.
   * [[Mypyc Object Representation]]
   * [[Exception Handling Transform]]
   * [[Reference Counting Transform]]
+  * [[Compiling Nested Functions]]
+  * [[Compiling Generators]]
   * [[Mypyc C Code Generator]]
 * [[Mypyc Development Workflows]]
