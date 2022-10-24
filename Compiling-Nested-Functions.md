@@ -28,9 +28,9 @@ def f(x: int) -> None:
     g()
 ```
 
-The environment class `_env` also holds a reference to the nested function `g` to allow recursive calls in `g`, and mutually recursive calls if there are multiple nested functions. The nested function has no direct access to the locals of the outer function. In this case there are no recursive calls so we could drop the `g` attribute. It's sometimes needed and we generate it always, just in case.
+The environment class `_env` also holds a reference to the nested function `g` to allow recursive calls in `g`, and mutually recursive calls if there are multiple nested functions. The nested function has no direct access to the locals of the outer function, other than those accessible via the environment. In this case there are no recursive calls so we could drop the `g` attribute. It's sometimes needed and we generate it always, for simplicity.
 
-The environment and the nested function object are separate instances so that locals can be shared between multiple nested functions. If there was only a single nested function, we could merge the environment and the function object.
+The environment and the nested function object are separate instances so that locals from an outer function can be shared between multiple nested functions. If there was only a single nested function, mypyc could merge the environment and the function object (but this is not implemented).
 
 ## Relevant Code
 * `mypyc/irbuild/envclass.py` (environment classes)
