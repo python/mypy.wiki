@@ -1,4 +1,5 @@
-Generator functions must maintain state between invocations. A generator function is compiled into two classes. One is an *environment class* that maintains local variables of the function. The second one is the actual generator. The environment class is similar to what mypyc uses to support nested functions.
+Generator functions must maintain state between invocations. A generator function is compiled into two classes. One is an *environment class* that maintains the local variables of the function, and the label/location where execution will continue
+(`__mypyc_next_label__` attribute). The second class implements the actual generator. The environment class is similar to what mypyc uses to support nested functions.
 
 For example, consider this simple generator:
 ```py
@@ -34,7 +35,10 @@ class f_gen:
             return _ret
         elif _label == 1:
             print('b')
+            _env.__mypyc_next_label__ = -1
             raise StopIteration()
+        else:
+            raise StopIteration()  # Already completed
 ```        
 
 The actual generated code is more complicated because of error handling, and `close`/`throw`/`send` methods.
