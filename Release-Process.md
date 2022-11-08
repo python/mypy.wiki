@@ -52,7 +52,7 @@ We usually release one or two point releases for each feature release, but this 
 
 Normally we don't release bug fixes to older feature releases, but we can make exceptions for very serious issues (e.g. some use case is completely broken, or there are many false negatives). These must be decided on a case by case basis.
 
-Anybody who has been onboarded to make releases (this includes all release managers and others with PyPI upload access) can volunteer to publish a new bugfix release by leaving a comment on the release planning GitHub issue with the suggested list of fixes to include.
+Anybody who has been onboarded to make releases (this includes all release managers and others with PyPI upload access) can volunteer to publish a new bugfix release by leaving a comment in the release planning GitHub issue with the suggested list of fixes to include.
 
 If there are no concerns, the release can be uploaded the following day. It's best to avoid publishing releases over the weekend, unless there is a big regression.
 
@@ -60,11 +60,11 @@ We don't normally publish blog posts for feature releases, unless there are many
 
 ## Policy for backward incompatible changes
 
-After mypy 1.0, any significant backward incompatible change must be announced in the blog post for the previous feature release, before making the change. The previous release must also provide a flag to enable the new behavior, so that users will be able to prepare for the changes and report issues (whenever practical). We should keep the feature flag for at least a few releases after we've switched the default. 
+After mypy 1.0, any significant backward incompatible change must be announced in the blog post for the previous feature release, before making the change. The previous release must also provide a flag to enable the new behavior (whenever practical), so that users will be able to prepare for the changes and report issues. We should keep the feature flag for at least a few releases after we've switched the default. 
 
 This process must be followed for all changes that trigger a major feature release, but it's also recommended to do this for smaller changes. 
 
-For example, let's consider a new check that that can generate false positives but is still seemed useful enough to enable by default. It can be introduced with a dedicated error code that is disabled by default. In the next release (at the earliest) we can turn the error code on by default, if the switch has been announced in an earlier release.
+For example, let's consider a new check that that can generate false positives but is still considered useful enough to enable by default. It can be introduced with a dedicated error code that is disabled by default. In the next release (at the earliest) we can turn the error code on by default, if the switch has been announced in an earlier release.
 
 This policy doesn't apply to typeshed changes.
 
