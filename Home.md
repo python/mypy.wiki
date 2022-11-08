@@ -6,6 +6,7 @@ You can edit this wiki!
 
 * [[Code Conventions]]
 * [[Developer Guides]] (documentation for contributors)
+* [[Release Process]]
 
 # Documentation
 
