@@ -48,7 +48,7 @@ Point releases only include fixes, or in rare cases minor new features that are 
 5. Optionally, fixes to other critical bugs, even if not a regression (e.g. frequent crashes)
 6. Rarely, other low-risk bug fixes
 
-We usually release one or two point releases for each feature release, but this not a requirement. Usually only a handful of changes get included in each point release. Point releases should not generate new mypy_primer errors.
+We usually release one or two point releases for each feature release, but this not a requirement. Usually only a handful of changes get included in each point release. Point releases typically do not generate new mypy_primer errors, unless there are fixes to false negatives.
 
 Normally we don't release bug fixes to older feature releases, but we can make exceptions for very serious issues (e.g. some use case is completely broken, or there are many false negatives). These must be decided on a case by case basis.
 
