@@ -11,7 +11,7 @@ This is a very short summary of the mypy release process:
 * The RM creates a release branch.
 * The RM tests a revision on the release branch internally at Dropbox for at least a few days. This doesn't need to be the final released version.
 * The RM cherry-picks low-risk changes to the release branch.
-* The RM writes a blog post and publishes the release.
+* The RM writes a blog post and publishes the release to PyPI.
 * The RM (or any other contributor with access to the PyPI project) can optionally make one or more point releases.
 
 ## Versioning scheme
