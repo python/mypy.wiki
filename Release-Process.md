@@ -1,4 +1,4 @@
-> This documents the planned release process after mypy 1.0 is out. 1.0 is planned as the next feature release after 0.990.
+This documents the release process for mypy 1.1 and later releases.
 
 ## Release process
 
