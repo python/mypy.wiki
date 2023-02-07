@@ -66,7 +66,7 @@ This process must be followed for all changes that trigger a major feature relea
 
 For example, let's consider a new check that that can generate false positives but is still considered useful enough to enable by default. It can be introduced with a dedicated error code that is disabled by default. In the next release (at the earliest) we can turn the error code on by default, if the switch has been announced in an earlier release.
 
-This policy doesn't apply to typeshed changes.
+This policy doesn't apply to typeshed changes, experimental features, mypyc, stubgen or stubtest.
 
 ## More information
 
