@@ -10,7 +10,7 @@ $ cd mypy  # mypy repo
 $ python
 >>> from mypy.options import Options
 >>> from mypy.parse import parse
->>> parse("print('hello, world')", "hello.py", None, None, Options())
+>>> print(parse("print('hello, world')", "hello.py", None, None, Options()))
 MypyFile:1(
   hello.py
   ExpressionStmt:1(
