@@ -81,7 +81,7 @@ TODO describe type operations
 
 ## More about type compatibility
 
-`int`, `float` and other built-in types are (mostly) not special. Python has no equivalent to the primitive types in Java. However, as a special case, `int` is treated as compatible with `float` even though there is no subclass relationship (this is for convenience only).
+`int`, `float` and other built-in types are (mostly) not special. Python has no equivalent to the primitive types in Java. However, as a special case, `int` is treated as compatible with `float` even though there is no subclass relationship (this is for convenience only and [dictated by PEP 484](https://peps.python.org/pep-0484/#the-numeric-tower)).
 
 Mypy also support structural subtyping through protocols.
 
