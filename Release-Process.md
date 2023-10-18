@@ -71,3 +71,13 @@ This policy doesn't apply to typeshed changes, the plugin API, experimental feat
 ## More information
 
 * [python/mypy#13752](https://github.com/python/mypy/issues/13752) (discussion about point releases)
+
+## Making a patch release
+
+1. Bump the version on the release branch and add "+dev" to it
+2. Cherry pick whatever changes
+3. Remove "+dev" from version
+4. Add a git tag for the release
+5. Push tag and commits upstream
+6. Wait about an hour for mypyc wheel builds to finish
+7. Run `python misc/upload-pypi.py` (consider using `--dry-run`)
