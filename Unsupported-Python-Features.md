@@ -20,3 +20,4 @@ The features in the list below are more difficult to support. Many of these coul
  * `__all__` with complex initializer / mutated value
  * `eval` and `exec` (these can be used but they are opaque to the type checker)
  
+If your code uses any of the above unsupported features and is causing errors when mypy checks your code, you can bypass it by adding `# type: ignore` to the line that causes the error.
