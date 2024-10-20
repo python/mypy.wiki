@@ -76,8 +76,9 @@ This policy doesn't apply to typeshed changes, the plugin API, experimental feat
 
 1. Bump the version on the release branch and add "+dev" to it
 2. Cherry pick whatever changes
-3. Remove "+dev" from version
-4. Add a git tag for the release
-5. Push tag and commits upstream
-6. Wait about an hour for mypyc wheel builds to finish
-7. Run `python misc/upload-pypi.py` (consider using `--dry-run`)
+3. Update changelog (on master)
+4. Remove "+dev" from version
+5. Add a git tag for the release
+6. Push tag and commits upstream
+7. Wait about an hour for mypyc wheel builds to finish
+8. Run `python misc/upload-pypi.py` (consider using `--dry-run`)
