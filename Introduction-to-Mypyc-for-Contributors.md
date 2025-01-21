@@ -22,24 +22,21 @@ does these things differently:
 * Mypyc compiles classes to C extension classes, which are generally
   more efficient than normal Python classes. They use an efficient,
   fixed memory representation (essentially a C struct).  This lets us
-  use direct memory access instead of (typically) two hash table
-  lookups to access an attribute.
+  use direct memory access to access an attribute.
 
 * As a result of early binding, compiled code can use C calls to call
   compiled functions. Keyword arguments can be translated to
   positional arguments during compilation. Thus most calls to native
-  functions and methods directly map to simple C calls. CPython calls
-  are quite expensive, since mapping of keyword arguments, `*args`,
-  and so on has to mostly happen at runtime.
+  functions and methods directly map to simple C calls.
 
 * Compiled code has runtime type checks to ensure that runtimes types
-  match the declared static types. Compiled code can thus make
+  match the declared static types. Compiled code can thus make many
   assumptions about the types of expressions, resulting in both faster
   and smaller code, since many runtime type checks performed by the
   CPython interpreter can be omitted.
 
 * Compiled code can often use unboxed (not heap allocated)
-  representations for integers, booleans and tuples.
+  representations for integers, floats, booleans and tuples.
 
 ## Supported Python Features
 
@@ -53,7 +50,6 @@ Here are some major things that aren't yet supported in compiled code:
 * Monkey patching compiled functions or classes
 * General multiple inheritance (a limited form is supported)
 * Async generators
-* The match statement
 
 We are generally happy to accept contributions that implement new Python
 features.
