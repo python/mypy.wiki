@@ -22,7 +22,7 @@ Here is a summary of some common operations and their rough relative speed when 
 | --------------                                  | --------------- |
 | Construct Python (non-compiled) class instance  | Very high       |
 | Call stdlib function implemented in Python      | Very high       |
-| Construct a native class instance               | High            |
+| Construct a native (compiled) class instance    | High            |
 | Construct a dict or set                         | High            |
 | Call function using `*args` or `**kwargs`       | High            |
 | Construct a list or variable-length tuple       | Medium          |
