@@ -1,8 +1,46 @@
 # Overview
 
-The performance of mypy is important, and we appreciate contributions that improve the performance of mypy, either overall, or in specific use cases. Contributions that regress performance significantly may be rejected. Generally if a new feature or fix regresses performance by over 1%, it may be a cause of concern, especially if this is a relatively minor change.
+The performance of mypy is important, and we appreciate contributions that improve the performance of mypy, either overall, or in specific use cases. Contributions that regress performance significantly may be rejected. As a rule of thumb, if a new feature or fix regresses performance by over 1%, it may be a cause for concern, especially if this has a relatively minor user benefit. Usually it's possible to alter the implementation to avoid a measurable regression, however.
 
 Mypy is compiled using [mypyc](https://github.com/mypyc/mypyc) to C extension modules. This means that using the stdlib `cProfile` or `profile` module isn't going to be effective, unless you use a non-compiled mypy -- and in this case the results may not be indicative of performance when using a compiled mypy. Also when measuring performance improvements, it's important to use a compiled mypy. All of this is documented below.
+
+# Typical optimizations and bottlenecks
+
+Recent impactful optimizations are often in one of these three categories:
+ 1. Algorithmic optimizations: Drastically improve performance when there are complex types or expressions (e.g. large unions, overloads).
+ 2. Fast paths for common operations: Some compuation can be skipped (or replaced with simpler ones) in the common case. For example, a type is trivially a subtype of another if the types are equal.
+ 3. Tweaking code to use faster operations when compiled: Mypyc can speed up most common operations, but some operations are much faster than others. For example, use a regular class instead of a named tuple in performance critical code, if named tuples have fewer optimizations.
+ 4. Creating fewer objects: Allocating Python objects dynamically is pretty slow, and object allocation tends to consume a significant fraction of CPU when running mypy. Often some allocations can be avoided (e.g. by preallocating or sharing objects), or replaced with less expensive objects. Reducing memory use is also helpful.
+
+For all of these it's important to first profile or measure the bottleneck. Optimizing code often makes code harder to maintain, even if slightly, so we want to focus on optimizing the real bottlenecks only, and it's important to try to measure that the optimization has an impact.
+
+# Optimizing to use faster operations
+
+Here is a summary of some common operations and their rough relative speed (per operation/step).
+
+| Operations                                      | Relative cost   |
+| --------------                                  | --------------- |
+| Construct Python (non-compiled) class instance  | Very high       |
+| Call stdlib function implemented in Python      | Very high       |
+| Construct a native class instance               | High            |
+| Construct a dict or set                         | High            |
+| Call function using `*args` or `**kwargs`       | High            |
+| Construct a list or variable-length tuple       | Medium          |
+| Define a nested function                        | Medium          |
+| Call a nested function                          | Medium          |
+| Call a function via Callable type (indirectly)  | Medium          |
+| Iterate over a set                              | Medium          |
+| Import statement nested within function         | Medium          |
+| String operations (except for equality, len)    | Medium to high  |
+| Iterate over a list/variable length tuple/dict  | Low             |
+| String equality                                 | Low             |
+| Call method of compiled class (simple)          | Low             |
+| Call module-level compiled function (simple)    | Low             |
+| Access an attribute of a compiled class         | Low             |
+| Integer operations                              | Low             |
+| "is" operation                                  | Low             |
+| `len(x)` for a built-in type                    | Low             |
+| Get single list/tuple item                      | Low             |
 
 # Tracking the performance of mypy
 
