@@ -16,7 +16,7 @@ For all of these it's important to first profile or measure the bottleneck. Opti
 
 # Optimizing to use faster operations
 
-Here is a summary of some common operations and their rough relative speed (per operation/step).
+Here is a summary of some common operations and their rough relative speed when compiled using mypyc (per operation/step).
 
 | Operations                                      | Relative cost   |
 | --------------                                  | --------------- |
