@@ -64,7 +64,10 @@ To measure smaller improvements, you have a few options:
 
 # Using perf to profile compiled mypy on Linux
 
-TODO
+The script `misc/profile_check.py` in the mypy repository compiles mypy using mypyc and profiles a mypy run using the `perf` tool (only on Linux). Look at the script for more documentation. 
+
+> [!NOTE]
+> For this to be effective, you need to first compile CPython yourself using specific C compiler flags.
 
 # Using event trace logging to analyze performance
 
