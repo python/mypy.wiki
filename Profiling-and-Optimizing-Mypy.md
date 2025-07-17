@@ -6,7 +6,7 @@ Mypy is compiled using [mypyc](https://github.com/mypyc/mypyc) to C extension mo
 
 # Tracking the performance of mypy
 
-We have a daily job that measures the time needed to type check an older version of mypy: [mypy self check benchmark results](https://github.com/mypyc/mypyc-benchmark-results/blob/master/reports/benchmarks/mypy_self_check.md). The level of noise in the results is about 0.5%, but improvements or regressions of 1% or more tend to be visible in the results.
+We have a daily job that measures the time needed to type check a fixed (older) version of mypy: [mypy self check benchmark results](https://github.com/mypyc/mypyc-benchmark-results/blob/master/reports/benchmarks/mypy_self_check.md). The level of noise in the results is about 0.5%, but improvements or regressions of 1% or more tend to be visible in the results.
 
 **If the above data hasn't been updated for some time but there have been recent commits to the mypy repository, feel free to create a mypy GitHub issue about the benchmark job being potentially down.**
 
