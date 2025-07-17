@@ -74,7 +74,9 @@ The script `misc/profile_check.py` in the mypy repository compiles mypy using my
 
 # Using event trace logging to analyze performance
 
-TODO
+You can compile mypy in a mode where it produces an event trace log based on what is executed. You can 
+identify some slow events/operations and optimize them into faster operations or otherwise avoid them.
+See [[Mypyc Trace Logging]] for more information.
 
 # Using py-spy for profiling compiled mypy
 
