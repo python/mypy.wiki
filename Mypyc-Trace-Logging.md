@@ -96,3 +96,71 @@ These are slower, generic operations that work for arbitrary objects (including 
 
 These are internal operations that don't directly map to Python code:
 * `CPy_NoErrOccurred`: Check if an exception was raised by an operation or function call
+
+# Analyzing data using Unix command line tools
+
+You can analyze data easily using standard Unix command line tools, including `cut`, `sort`, `shuf`, `uniq` and `wc`.
+We also use ripgrep (`rg`) to search for substrings and regular expressions, but grep also works.
+
+## Example: Commonly called primitives
+
+Display the most commonly called C primitives through the `call_c` event:
+```
+$ rg :call_c: mypyc_trace.txt | cut -d':' -f4 | sort | uniq -c | sort -n
+...
+   4970 PyIter_Next
+   4987 PyDict_Contains
+   5074 PyList_Append
+   7470 CPyStr_Equal
+   7623 PyList_New
+   7987 PySet_Contains
+   8489 CPyList_GetItemShort
+```
+We are doing lots of `PyIter_Next` operations, which are generic and thus somewhat
+slow. Maybe we can do better? The second example digs deeper into this.
+
+## Example: Where does `PyIter_Next` get called?
+
+Display a random sample of 15 events that call `PyIter_Next` and sort by function:
+```
+$ rg PyIter_Next mypyc_trace.txt | shuf | tail -15 | sort
+mypy.binder.ConditionalTypeBinder.update_from_options:233:call_c:PyIter_Next
+mypy.binder.ConditionalTypeBinder.update_from_options:233:call_c:PyIter_Next
+mypy.graph_utils.prepare_sccs:69:call_c:PyIter_Next
+mypy.indirection.TypeIndirectionVisitor.find_modules:35:call_c:PyIter_Next
+mypy.indirection.TypeIndirectionVisitor.find_modules:35:call_c:PyIter_Next
+mypy.semanal_main.semantic_analyze_target:409:call_c:PyIter_Next
+mypy.solve.solve_constraints:61:call_c:PyIter_Next
+mypy.solve.solve_one:266:call_c:PyIter_Next
+mypy.types.CallableType.__init__:1887:call_c:PyIter_Next
+mypy.types.CallableType.__init__:1887:call_c:PyIter_Next
+mypy.types.CallableType.__init__:1887:call_c:PyIter_Next
+mypy.types.flatten_nested_tuples:3752:call_c:PyIter_Next
+mypy.type_visitor.TypeQuery.query_types:452:call_c:PyIter_Next
+mypy.type_visitor.TypeTranslator.translate_types:312:call_c:PyIter_Next
+mypy.type_visitor.TypeTranslator.translate_types:312:call_c:PyIter_Next
+```
+
+Group by function where call happens:
+```
+$ rg PyIter_Next mypyc_trace.txt | cut -d':' -f1 | sort | uniq -c | sort -n
+...
+    108 mypy.type_visitor.TypeQuery.query_types
+    112 mypy.fastparse.ASTConverter.translate_stmt_list
+    115 mypy.typeops.FreezeTypeVarsVisitor.visit_callable_type
+    120 mypy.binder.ConditionalTypeBinder.update_from_options
+    190 mypy.messages.MessageBuilder.incompatible_argument
+    198 mypy.fastparse.ASTConverter.translate_opt_expr_list
+    279 mypy.expandtype.ExpandTypeVisitor.expand_types
+    351 mypy.indirection.TypeIndirectionVisitor.find_modules
+    396 mypy.type_visitor.TypeTranslator.translate_types
+   1252 mypy.types.CallableType.__init__
+```
+
+It looks like `CallableType.__init__` does a lot of potentially slow generic iteration. On which
+source lines does this happen?
+```
+$ rg PyIter_Next mypyc_trace.txt | rg CallableType.__init__ | cut -d':' -f2 | sort | uniq -c | sort -n
+   1252 1887
+```
+Everything happens on line 1887.
