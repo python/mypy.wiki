@@ -31,6 +31,7 @@ Here is a summary of some common operations and their rough relative speed (per 
 | Call a function via Callable type (indirectly)  | Medium          |
 | Iterate over a set                              | Medium          |
 | Import statement nested within function         | Medium          |
+| Dict get item, or dict/set contains             | Medium          |
 | String operations (except for equality, len)    | Medium to high  |
 | Iterate over a list/variable length tuple/dict  | Low             |
 | String equality                                 | Low             |
