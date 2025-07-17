@@ -12,6 +12,8 @@ Recent impactful optimizations are often in one of these three categories:
  3. Tweaking code to use faster operations when compiled: Mypyc can speed up most common operations, but some operations are much faster than others. For example, use a regular class instead of a named tuple in performance critical code, if named tuples have fewer optimizations.
  4. Creating fewer objects: Allocating Python objects dynamically is pretty slow, and object allocation tends to consume a significant fraction of CPU when running mypy. Often some allocations can be avoided (e.g. by preallocating or sharing objects), or replaced with less expensive objects. Reducing memory use is also helpful.
 
+There are relatively few remaining bottlenecks where a single optimization can produce a major improvement (say 2% or more). That's okay -- typical individual optimizations are from 0.1% to 1.9% each, and these quickly add up to significant wins.
+
 For all of these it's important to first profile or measure the bottleneck. Optimizing code often makes code harder to maintain, even if slightly, so we want to focus on optimizing the real bottlenecks only, and it's important to try to measure that the optimization has an impact.
 
 # Optimizing to use faster operations
