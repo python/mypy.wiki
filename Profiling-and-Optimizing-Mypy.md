@@ -61,10 +61,11 @@ To measure smaller improvements, you have a few options:
 * Rebase your branch on top of 3-4 master commits from the last week or two and measure each separately. If you see a small performance improvement consistently, it's likely that it's real. 
 * Implement 2 or more optimizations in the same branch, until the overall performance impact is more than 0.5% (preferably 1.0% or more). Then you can create a PR with multiple optimizations, or create separate PRs but mention in each that you've measured the impact of a set of optimizations together.
 * Use "trace logging" (discussed below) to measure the number of certain operations/events precisely. This doesn't help with all kinds of optimizations, but for certain micro-optimizations this can reliably show even quite small improvements in a convincing way.
+* Profile mypy using your commit and master, and focus on the % CPU used in the function you are optimizing. It's possible that overall runtime hasn't changed much, but the specific function you targeted has a significant improvement.
 
 # Using perf to profile compiled mypy on Linux
 
-The script `misc/profile_check.py` in the mypy repository compiles mypy using mypyc and profiles a mypy run using the `perf` tool (only on Linux). Look at the script for more documentation. 
+The script `misc/profile_check.py` in the mypy repository compiles mypy using mypyc and profiles a mypy run using the `perf` tool (only on Linux). Look at the script for more documentation. The profile only contains C functions, so Python names have been mangled to C. Usually it should be clear what they refer to, however. The generated profiles are generally of a high quality. Using py-spy (see below) may be easier, but the profiles are of lower quality.
 
 > [!NOTE]
 > For this to be effective, you need to first compile CPython yourself using specific C compiler flags.
