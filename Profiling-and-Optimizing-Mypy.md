@@ -14,7 +14,7 @@ Recent impactful optimizations are often in one of these three categories:
 
 There are relatively few remaining bottlenecks where a single optimization can produce a major improvement across most mypy use cases (say 2% or more). That's okay -- typical individual optimizations either target specific use cases, or improve performance generally by a smaller factor, from 0.1% to 1.9% each. Many small (but measurable) improvements quickly add up to significant wins.
 
-For all of these it's important to first profile or measure the bottleneck. Optimizing code often makes code harder to maintain, even if slightly, so we want to focus on optimizing the real bottlenecks only, and it's important to try to measure that the optimization has an impact.
+For all of these it's important to first profile or measure the bottleneck. Optimizing code often makes code harder to maintain, even if slightly, so we want to focus on optimizing the real bottlenecks only, and it's important to try to measure that optimizations have an impact. Measuring impact is discussed below.
 
 # Optimizing to use faster operations
 
