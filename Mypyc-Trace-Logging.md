@@ -222,3 +222,17 @@ $ rg :python_get_attr: mypyc_trace.txt | cut -d':' -f1 | sort | uniq -c | sort -
 It looks like most of these accesses are happening the the `mypy.fastparse` module. This makes sense,
 since the module converts data from Python objects constructed using the `ast` stdlib module, and
 these are not native classes, so mypyc can't access the attribute values directly.
+
+## Example: Are we accessing globals via the global namespace?
+
+Look at the `globals_dict_get_item` event to find accesses of values via the module-level global
+namespace (a dictionary). These can be global variables, names imported from non-compiled
+modules, or classes that are compiled into regular (slow) Python classes. There are a few
+things that can help here:
+* Annotate a global variable as `Final` (e.g. `FOO: Final = 5`) if it's a constant value. 
+  Accessing final variables is quick.
+* If you access the value in a loop, cache the value in a local variable outside the loop.
+  Mypyc assumes that the global dictionary can be modified at any time, so automatic
+  optimizations are limited.
+* If it's a class object, you may be able to change it into a native class instead (this
+  may be tricky, however).
