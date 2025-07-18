@@ -100,3 +100,11 @@ If the mypy run is relatively quick (less than a few seconds), consider using `-
 **Note:** To get repeatable results, disable incremental mode by using `mypy --no-incremental`, or delete the `.mypy_cache` directory before each run.
 
 If you are reporting a mypy performance issue or regression, feel free to add a link to the collected profile.dat (after you've verified with speedscope that it contains useful information) so that mypy developers can also analyze the profile.
+
+# Identifying where time is spent during type checking
+
+In some cases, a small fraction of files or lines are very slow to type check, but everything else is fine. Mypy provides a few features to help investigate cases like this:
+
+* Run mypy with `--timing-stats ts.txt` to write per-file timing stats (microseconds per file) to `ts.txt`
+* Run mypy with `--line-checking-stats ls.txt` to write per-line stats (microseconds per line) to `ls.txt`.
+
