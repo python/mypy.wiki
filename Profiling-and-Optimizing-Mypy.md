@@ -108,3 +108,4 @@ In some cases, a small fraction of files or lines are very slow to type check, b
 * Run mypy with `--timing-stats ts.txt` to write per-file timing stats (microseconds per file) to `ts.txt`
 * Run mypy with `--line-checking-stats ls.txt` to write per-line stats (microseconds per line) to `ls.txt`.
 
+The flag `--dump-build-stats` enables some additional performance stats. Running mypy with `-v` will display information about all the processed SCCs and dependencies, which can be useful if it looks like some extra files are being processed.
