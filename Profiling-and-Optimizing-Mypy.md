@@ -6,9 +6,9 @@ Mypy is compiled using [mypyc](https://github.com/mypyc/mypyc) to C extension mo
 
 # Typical optimizations and bottlenecks
 
-Recent impactful optimizations are often in one of these three categories:
+Recent impactful optimizations are often in one of these categories:
  1. Algorithmic optimizations: Drastically improve performance when there are complex types or expressions (e.g. large unions, overloads).
- 2. Fast paths for common operations: Some compuation can be skipped (or replaced with simpler ones) in the common case. For example, a type is trivially a subtype of another if the types are equal.
+ 2. Fast paths for common operations: Some computation can be skipped (or replaced with simpler ones) in the common case. For example, a type is trivially a subtype of another if the types are equal.
  3. Tweaking code to use faster operations when compiled: Mypyc can speed up most common operations, but some operations are much faster than others. For example, use a regular class instead of a named tuple in performance critical code, if named tuples have fewer optimizations.
  4. Creating fewer objects: Allocating Python objects dynamically is pretty slow, and object allocation tends to consume a significant fraction of CPU when running mypy. Often some allocations can be avoided (e.g. by preallocating or sharing objects), or replaced with less expensive objects. Reducing memory use is also helpful.
 
