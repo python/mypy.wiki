@@ -9,7 +9,7 @@ The trace logs are line-based text files that use `:` as the field separator. Th
 You will first need to compile the target code using trace logging enabled. When the code is executed, it will write the trace log into
 `mypyc_trace.txt`. If you use the `mypyc` command-line tool to compile your code, define the `MYPYC_TRACE_LOG` environment variable with value `1`:
 ```
-MYPYC_LOG_TRACE=1 mypyc <...>
+MYPYC_LOG_TRACE=1 mypyc ...
 ```
 If you use `mypycify()`, pass `log_trace=True` as an extra argument.
 
