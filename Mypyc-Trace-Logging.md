@@ -166,3 +166,26 @@ $ rg PyIter_Next mypyc_trace.txt | rg CallableType.__init__ | cut -d':' -f2 | so
    1252 1887
 ```
 Everything happens on line 1887.
+
+## Example: Are there many calls via the global namespace?
+
+Calls to compiled functions and methods are usually compiled to fast C-level calls. However, sometimes mypyc falls
+back to slow Python calls. You can look for `PyObject_Vectorcall`, which is used for many such calls. Another
+option is to look at code that accesses the global namespace dictionary. Access Python namespaces is slow, 
+since dictionary lookup is somewhat expensive, and dictionary values are untyped at runtime.
+
+```
+$ rg :python_call_global: mypyc_trace.txt | cut -d':' -f4 | sort | uniq -c | sort -n
+      3 defaultdict
+      5 FunctionContext
+      6 ErrorMessage
+      7 pop_on_exit
+      9 TypeRange
+     13 PartialTypeScope
+     44 CurrentType
+    120 FormalArgument
+```
+It looks like we are calling the classes `FormalArgument` and `CurrentType` and a few others via the global namespace.
+This indicates that the classes aren't native classes but either imported from Python libraries or mypyc falls
+back to compiling them into non-native classes. In the latter case the class may be a named tuple or a dataclass --
+mypyc can't apply all optimizations yet for them.
