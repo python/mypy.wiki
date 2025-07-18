@@ -189,3 +189,36 @@ It looks like we are calling the classes `FormalArgument` and `CurrentType` and 
 This indicates that the classes aren't native classes but either imported from Python libraries or mypyc falls
 back to compiling them into non-native classes. In the latter case the class may be a named tuple or a dataclass --
 mypyc can't apply all optimizations yet for them.
+
+## Example: Which functions access attributes using the generic slow path?
+
+The `python_get_attr` event indicates an access of an attribute using generic Python semantics,
+which behaves kind of like a dictionary lookup. Attributes of compiled classes can usually be 
+accessed directly, which is many times faster.
+
+```
+$ rg :python_get_attr: mypyc_trace.txt | cut -d':' -f1 | sort | uniq -c | sort -n | tail -20
+     59 mypy.fastparse.TypeConverter.visit_Subscript
+     62 mypy.typeanal.TypeAnalyser.analyze_type_with_type_info
+     63 mypy.subtypes.are_parameters_compatible
+     71 mypy.fastparse.ASTConverter.visit_Constant
+     77 mypy.fastparse.ASTConverter.set_block_lines
+     81 mypy.checker.TypeChecker.visit_if_stmt
+    101 mypy.checkexpr.ExpressionChecker.check_argument_types
+    106 mypy.fastparse.ASTConverter.visit_Call
+    108 mypy.fastparse.ASTConverter.transform_args
+    110 mypy.semanal.SemanticAnalyzer.analyze_function_body
+    116 mypy.fastparse.ASTConverter.visit_Attribute
+    136 mypy.checkmember.analyze_instance_member_access
+    136 mypy.fastparse.TypeConverter.visit_Name
+    144 mypy.typeanal.TypeAnalyser.__init__
+    158 mypy.fastparse.ASTConverter.visit_Name
+    177 mypy.checker.TypeChecker.check_func_def
+    212 mypy.fastparse.TypeConverter.visit
+    281 mypy.fastparse.ASTConverter.do_func_def
+    284 mypy.fastparse.ASTConverter.make_argument
+    904 mypy.fastparse.ASTConverter.set_line
+```
+It looks like most of these accesses are happening the the `mypy.fastparse` module. This makes sense,
+since the module converts data from Python objects constructed using the `ast` stdlib module, and
+these are not native classes, so mypyc can't access the attribute values directly.
