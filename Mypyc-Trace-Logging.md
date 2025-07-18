@@ -15,6 +15,8 @@ If you use `mypycify()`, pass `log_trace=True` as an extra argument.
 
 If you are analyzing mypy, there is a helper script `misc/log_trace_heck.py` in the mypy GitHub repository that can compile mypy with trace log enabled and either perform a self check or type check a code fragment (e.g. `-c "import some_module"`).
 
+Trace logging is deterministic, so C compiler flags and hardware details have no impact. Also the target platform and Python version are unlikely to have a significant impact, unless some optimization requires a recent Python version.
+
 # Format of the log
 
 Here is an example log output (details may change over time and this may not 100% reflect what you will see):
@@ -57,7 +59,7 @@ mypy.binder.ConditionalTypeBinder._get::primitive_op:int_gt
 
 # Notable C primitives and their semantics
 
-In section we will go through some common C primitives or C API functions that are useful to recognize.
+In this section we will go through some common C primitives or C API functions that are useful to recognize in the trace log.
 
 These are optimized primitives specialized based on the static types of expressions:
 * `CPyList_GetItemShort`: Get list item (`a[i]`)
