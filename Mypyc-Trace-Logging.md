@@ -4,6 +4,8 @@ Mypyc can optionally include logging in the generated code that produces a sampl
 
 The trace logs are line-based text files that use `:` as the field separator. They are are easy to analyze using ad-hoc Python scripts, Unix command-line tools or an SQL database, for example.
 
+Before you start using this, it's recommended to have a look at the [mypyc documentation](https://mypyc.readthedocs.io/en/stable/), since some things may not make much sense otherwise.
+
 # Collecting a trace log
 
 You will first need to compile the target code using trace logging enabled. When the code is executed, it will write the trace log into
