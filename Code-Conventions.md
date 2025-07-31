@@ -2,7 +2,7 @@
 
 Follow PEP 8.
 
-We use the flake8 linter to enforce style rules. This greatly simplifies code reviews.
+We use the ruff linter to enforce style rules. This greatly simplifies code reviews.
 
 All functions must have type annotations (except for test data).
 
