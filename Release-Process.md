@@ -85,13 +85,4 @@ This policy doesn't apply to typeshed changes, the plugin API, experimental feat
 
 ## Making a librt release
 
-1. Clone `librt` repo
-2. Run the sync script
-3. Bump the version in `pyproject.toml` (this is a feature, so should be 0.3.0 I guess)
-4. Update `smoke_tests.py` (this is optional but advised if there are new features)
-5. Commit and push (pushing directly to master is fine)
-6. Wait until all builds complete successfully (no release is triggered yet)
-7. If everything is fine, create/push the tag
-8. Then go to "Actions" tab -> select "Build wheels" on the left
-9. Click "Run workflow" and choose the newly created tag in drop-down, this will build _and upload_ the wheels
-10. After workflow is done, verify that `pip install -U librt` installs the new version from PyPI
+See https://github.com/mypyc/librt#making-a-release
